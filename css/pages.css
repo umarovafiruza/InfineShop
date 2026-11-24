@@ -625,7 +625,7 @@
 }
 
 /* --------------------------------------------------------------------------
-   Responsive Layout Rules
+   Responsive Layout Rules (Desktop, Tablet, Mobile)
    -------------------------------------------------------------------------- */
 @media (max-width: 992px) {
   .pdp-hero-grid {
@@ -634,18 +634,54 @@
   }
 
   .products-grid-4 {
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
   }
 
   .reviews-grid {
     grid-template-columns: 1fr;
-    gap: 40px;
+    gap: 36px;
   }
 }
 
 @media (max-width: 768px) {
+  .product-page-main {
+    padding-bottom: 100px;
+  }
+
+  .breadcrumb {
+    margin-bottom: 20px;
+    font-size: 12.5px;
+    overflow-x: auto;
+    white-space: nowrap;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+
+  .breadcrumb::-webkit-scrollbar {
+    display: none;
+  }
+
+  .pdp-title {
+    font-size: 24px;
+  }
+
+  .pdp-current-price {
+    font-size: 24px;
+  }
+
+  .pdp-old-price {
+    font-size: 16px;
+  }
+
   .mobile-sticky-buy-bar {
     display: flex;
+  }
+
+  .trust-badges-grid {
+    grid-template-columns: 1fr;
+    gap: 10px;
+    padding: 12px 16px;
   }
 
   .shipping-grid {
@@ -654,11 +690,109 @@
 
   .products-grid-4 {
     grid-template-columns: repeat(2, 1fr);
-    gap: 16px;
+    gap: 14px;
   }
 
   .thumbnail-btn {
-    width: 68px;
-    height: 84px;
+    width: 66px;
+    height: 80px;
+  }
+
+  .rating-summary {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 20px;
+  }
+
+  .rating-breakdown {
+    width: 100%;
+    max-width: 100%;
+  }
+}
+
+@media (max-width: 480px) {
+  .gallery-main-wrapper {
+    aspect-ratio: 4/5;
+    border-radius: var(--radius-lg);
+  }
+
+  .gallery-thumbnails {
+    gap: 8px;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+
+  .gallery-thumbnails::-webkit-scrollbar {
+    display: none;
+  }
+
+  .thumbnail-btn {
+    width: 58px;
+    height: 72px;
+    border-radius: var(--radius-sm);
+  }
+
+  .products-grid-4 {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+  }
+
+  .product-card-img-wrapper {
+    margin-bottom: 8px;
+    border-radius: var(--radius-md);
+  }
+
+  .product-card-title {
+    font-size: 13px;
+    line-height: 1.35;
+    margin-bottom: 4px;
+  }
+
+  .product-card-price {
+    font-size: 14px;
+  }
+
+  .product-card-colors {
+    margin-top: 6px;
+    gap: 5px;
+  }
+
+  .color-dot {
+    width: 12px;
+    height: 12px;
+  }
+
+  .size-pills-grid {
+    gap: 6px;
+  }
+
+  .size-pill-btn {
+    padding: 7px 12px;
+    font-size: 12px;
+    min-width: 40px;
+  }
+
+  .color-swatch-btn {
+    width: 28px;
+    height: 28px;
+  }
+
+  .pdp-actions-row .btn {
+    height: 48px;
+    font-size: 14px;
+  }
+
+  .mobile-sticky-buy-bar {
+    padding: 10px 14px;
+  }
+
+  .mobile-bar-price {
+    font-size: 18px;
+  }
+
+  .mobile-bar-btn {
+    padding: 10px 16px;
+    font-size: 13px;
   }
 }

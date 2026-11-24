@@ -274,3 +274,14 @@ ul, ol {
     width: 100%;
   }
 }
+
+@media (max-width: 480px) {
+  :root {
+    --container-padding: 14px;
+    --section-gap: 36px;
+    --font-size-display: 26px;
+    --font-size-h1: 22px;
+    --font-size-rating: 44px;
+    --font-size-body: 13.5px;
+  }
+}
