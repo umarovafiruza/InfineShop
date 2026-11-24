@@ -276,12 +276,29 @@ export function updateOrderStatus(orderId, newStatus) {
    5. Telegram Bot Integratsiyasi API (V2 Plan)
    ========================================================================== */
 
+export const DEFAULT_TELEGRAM_CONFIG = {
+  botToken: '9210638752:AAFJLiWfSrKKmG_L7RlJpjmoNjck_GTiU1M',
+  chatId: '7579857040',
+  botUsername: '@InfineShop_bot',
+  isEnabled: true
+};
+
 export function getTelegramConfig() {
   try {
     const raw = localStorage.getItem(STORAGE_KEYS.TELEGRAM);
-    return raw ? JSON.parse(raw) : { botToken: '', chatId: '', isEnabled: false };
+    if (!raw) {
+      localStorage.setItem(STORAGE_KEYS.TELEGRAM, JSON.stringify(DEFAULT_TELEGRAM_CONFIG));
+      return DEFAULT_TELEGRAM_CONFIG;
+    }
+    const parsed = JSON.parse(raw);
+    if (!parsed.botToken || !parsed.chatId) {
+      const merged = { ...DEFAULT_TELEGRAM_CONFIG, ...parsed, botToken: DEFAULT_TELEGRAM_CONFIG.botToken, chatId: DEFAULT_TELEGRAM_CONFIG.chatId, isEnabled: true };
+      localStorage.setItem(STORAGE_KEYS.TELEGRAM, JSON.stringify(merged));
+      return merged;
+    }
+    return parsed;
   } catch (e) {
-    return { botToken: '', chatId: '', isEnabled: false };
+    return DEFAULT_TELEGRAM_CONFIG;
   }
 }
 
@@ -316,15 +333,17 @@ export async function sendTelegramMessage(text) {
 }
 
 export async function sendOrderToTelegram(order) {
-  const itemsText = order.items.map(i => `• <b>${i.title}</b> (${i.selectedSize || 'Standart'}, ${i.quantity}x) — $${(i.price * i.quantity).toFixed(2)}`).join('\n');
+  const itemsText = order.items.map(i => `  ▫️ <b>${i.title}</b> (${i.selectedSize || 'Standart'}, ${i.quantity}x) — $${(i.price * i.quantity).toFixed(2)}`).join('\n');
   const message = `🛍 <b>YANGI BUYURTMA #${order.orderId}</b>\n\n` +
     `👤 <b>Mijoz:</b> ${order.customerName}\n` +
     `📞 <b>Telefon:</b> ${order.phone}\n` +
-    `📍 <b>Manzil:</b> ${order.address}\n` +
-    (order.note ? `📝 <b>Izoh:</b> ${order.note}\n` : '') +
-    `\n📦 <b>Tovar(lar):</b>\n${itemsText}\n\n` +
+    `📍 <b>Yetkazish manzili:</b> ${order.address}\n` +
+    (order.note ? `📝 <b>Mijoz izohi:</b> ${order.note}\n` : '') +
+    `\n📦 <b>Buyurtma tarkibi:</b>\n${itemsText}\n\n` +
     `💰 <b>Jami summa:</b> $${order.totalAmount.toFixed(2)}\n` +
-    `🕒 <b>Vaqt:</b> ${new Date(order.createdAt).toLocaleString('uz-UZ')}`;
+    `🚚 <b>Yetkazib berish:</b> ${order.totalAmount >= 75 ? 'Bepul kuryer' : 'Standart'}\n` +
+    `🕒 <b>Vaqt:</b> ${new Date(order.createdAt).toLocaleString('uz-UZ')}\n\n` +
+    `🤖 <i>InfineShop Store (@InfineShop_bot)</i>`;
 
   return await sendTelegramMessage(message);
 }
