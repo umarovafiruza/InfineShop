@@ -32,7 +32,7 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   // 3. Sahifa sarlavhasini yangilash
-  document.title = `${currentProduct.title} — Nextgen Minimalist Store`;
+  document.title = `${currentProduct.title} — InfineShop Store`;
 
   // 4. Mahsulot ma'lumotlarini sahifaga joylash
   renderProductDetails(currentProduct);

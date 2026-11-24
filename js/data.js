@@ -1,5 +1,5 @@
 /**
- * Mock Data — Nextgen Minimalist Kiyim Do'koni
+ * Mock Data — InfineShop Minimalist Kiyim Do'koni
  * Boshlang'ich mahsulotlar va sharhlar ombori
  */
 
@@ -9,7 +9,7 @@ export const INITIAL_PRODUCTS = [
     title: "Loose Fit Hoodie",
     category: "Men",
     subcategory: "Man Fashion",
-    brand: "Nextgen Studio",
+    brand: "InfineShop Studio",
     price: 24.99,
     oldPrice: 49.99,
     discountPercent: 50,
@@ -52,7 +52,7 @@ export const INITIAL_PRODUCTS = [
     title: "Heavyweight Boxy Tee",
     category: "Men",
     subcategory: "Man Fashion",
-    brand: "Nextgen Basics",
+    brand: "InfineShop Basics",
     price: 18.50,
     oldPrice: 28.00,
     discountPercent: 34,
@@ -93,7 +93,7 @@ export const INITIAL_PRODUCTS = [
     title: "Minimalist Oversized Trench",
     category: "Women",
     subcategory: "Woman Fashion",
-    brand: "Nextgen Studio",
+    brand: "InfineShop Studio",
     price: 89.00,
     oldPrice: 129.00,
     discountPercent: 31,
@@ -133,7 +133,7 @@ export const INITIAL_PRODUCTS = [
     title: "Relaxed Pleated Trousers",
     category: "Men",
     subcategory: "Man Fashion",
-    brand: "Nextgen Classics",
+    brand: "InfineShop Classics",
     price: 42.00,
     oldPrice: 60.00,
     discountPercent: 30,
@@ -172,7 +172,7 @@ export const INITIAL_PRODUCTS = [
     title: "Ribbed Mockneck Sweater",
     category: "Women",
     subcategory: "Woman Fashion",
-    brand: "Nextgen Knitwear",
+    brand: "InfineShop Knitwear",
     price: 36.00,
     oldPrice: 52.00,
     discountPercent: 31,
@@ -211,7 +211,7 @@ export const INITIAL_PRODUCTS = [
     title: "Utility Canvas Overshirt",
     category: "Men",
     subcategory: "Man Fashion",
-    brand: "Nextgen Studio",
+    brand: "InfineShop Studio",
     price: 48.00,
     oldPrice: 75.00,
     discountPercent: 36,
@@ -250,7 +250,7 @@ export const INITIAL_PRODUCTS = [
     title: "Kids Cozy Fleece Pullover",
     category: "Children",
     subcategory: "Kids Casual",
-    brand: "Nextgen Mini",
+    brand: "InfineShop Mini",
     price: 21.00,
     oldPrice: 30.00,
     discountPercent: 30,
@@ -288,7 +288,7 @@ export const INITIAL_PRODUCTS = [
     title: "Signature Leather Minimalist Tote",
     category: "Brands",
     subcategory: "Accessories",
-    brand: "Nextgen Edition",
+    brand: "InfineShop Edition",
     price: 65.00,
     oldPrice: 95.00,
     discountPercent: 31,

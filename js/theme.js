@@ -1,10 +1,10 @@
 /**
- * Dark / Light Mode Theme Manager — Nextgen Store
+ * Dark / Light Mode Theme Manager — InfineShop Store
  * Tungi va kunduzgi rejimni boshqarish va saqlash
  */
 
 export function initTheme() {
-  const savedTheme = localStorage.getItem('nextgen_theme') || 'light';
+  const savedTheme = localStorage.getItem('infineshop_theme') || localStorage.getItem('nextgen_theme') || 'light';
   document.documentElement.setAttribute('data-theme', savedTheme);
   updateThemeIcon(savedTheme);
 
@@ -15,7 +15,7 @@ export function initTheme() {
       const current = document.documentElement.getAttribute('data-theme') || 'light';
       const nextTheme = current === 'dark' ? 'light' : 'dark';
       document.documentElement.setAttribute('data-theme', nextTheme);
-      localStorage.setItem('nextgen_theme', nextTheme);
+      localStorage.setItem('infineshop_theme', nextTheme);
       updateThemeIcon(nextTheme);
     });
   });
@@ -32,7 +32,7 @@ function updateThemeIcon(theme) {
 
 // Boshlang'ich skript sahifa yuklanishidan oldin miltillashni oldini olish uchun
 (function() {
-  const theme = localStorage.getItem('nextgen_theme');
+  const theme = localStorage.getItem('infineshop_theme') || localStorage.getItem('nextgen_theme');
   if (theme) {
     document.documentElement.setAttribute('data-theme', theme);
   }

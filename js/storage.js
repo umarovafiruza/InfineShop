@@ -28,7 +28,20 @@ export function getProducts() {
       return INITIAL_PRODUCTS;
     }
     const parsed = JSON.parse(raw);
-    return Array.isArray(parsed) && parsed.length > 0 ? parsed : INITIAL_PRODUCTS;
+    if (Array.isArray(parsed) && parsed.length > 0) {
+      let changed = false;
+      parsed.forEach(p => {
+        if (p.brand && p.brand.includes('Nextgen')) {
+          p.brand = p.brand.replace('Nextgen', 'InfineShop');
+          changed = true;
+        }
+      });
+      if (changed) {
+        localStorage.setItem(STORAGE_KEYS.PRODUCTS, JSON.stringify(parsed));
+      }
+      return parsed;
+    }
+    return INITIAL_PRODUCTS;
   } catch (e) {
     console.error('getProducts xatosi:', e);
     return INITIAL_PRODUCTS;

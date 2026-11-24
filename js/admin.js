@@ -225,7 +225,7 @@ function renderProductsTable(products) {
         </td>
         <td>
           <div style="font-weight: 600; color: var(--text-primary);">${prod.title}</div>
-          <div style="font-size: 12px; color: var(--text-muted);">${prod.brand || 'Nextgen'}</div>
+          <div style="font-size: 12px; color: var(--text-muted);">${prod.brand || 'InfineShop'}</div>
         </td>
         <td>
           <span style="font-size: 12px; background: var(--bg-surface); padding: 4px 8px; border-radius: var(--radius-pill); font-weight: 500;">
@@ -449,7 +449,7 @@ function initTelegramSettings() {
       // Vaqtincha test uchun saqlab turamiz
       saveTelegramConfig({ botToken, chatId, isEnabled: true });
 
-      const testMsg = `🚀 <b>Nextgen Minimalist Store — Sinov Xabari</b>\n\n` +
+      const testMsg = `🚀 <b>InfineShop Store — Sinov Xabari</b>\n\n` +
         `Tabriklaymiz! Telegram Bot xabarnomalari muvaffaqiyatli ishga tushirildi.\n` +
         `Endi har bir yangi buyurtma real vaqtda ushbu chatga yuboriladi.\n\n` +
         `🕒 <b>Vaqt:</b> ${new Date().toLocaleString('uz-UZ')}`;

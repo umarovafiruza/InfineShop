@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Nextgen — Minimalist Kiyim Do'koni</title>
+  <title>InfineShop — Minimalist Kiyim Do'koni</title>
   <script>
     (function() {
-      const theme = localStorage.getItem('nextgen_theme') || 'light';
+      const theme = localStorage.getItem('infineshop_theme') || localStorage.getItem('nextgen_theme') || 'light';
       document.documentElement.setAttribute('data-theme', theme);
     })();
   </script>
@@ -20,7 +20,7 @@
   <!-- Top Announcement Bar -->
   <div class="top-announcement-bar">
     <span>✨ 2026 Yangi kolleksiya sotuvda</span>
-    <span class="announcement-highlight">Kod: NEXTGEN (-10%)</span>
+    <span class="announcement-highlight">Kod: INFINESHOP (-10%)</span>
     <span>$75 dan yuqori xaridlarga bepul kuryer!</span>
   </div>
 
@@ -33,8 +33,8 @@
       <div class="header-top">
         <div style="display: flex; align-items: center; gap: 14px;">
           <a href="index.html" class="header-brand">
-            <span class="brand-symbol">N</span>
-            <span>NEXTGEN</span>
+            <span class="brand-symbol">I</span>
+            <span>INFINESHOP</span>
           </a>
         </div>
 
@@ -423,14 +423,14 @@
 
         <!-- Promo Code Box -->
         <div style="display: flex; gap: 8px; margin-bottom: 14px;">
-          <input type="text" id="cart-promo-input" placeholder="Promokod (NEXTGEN)" style="flex: 1; padding: 8px 14px; border: 1px solid var(--border-default); border-radius: var(--radius-pill); font-size: 13px; text-transform: uppercase;" />
+          <input type="text" id="cart-promo-input" placeholder="Promokod (INFINESHOP)" style="flex: 1; padding: 8px 14px; border: 1px solid var(--border-default); border-radius: var(--radius-pill); font-size: 13px; text-transform: uppercase;" />
           <button type="button" id="cart-promo-btn" class="btn btn-secondary" style="padding: 8px 16px; font-size: 13px;">Qo'llash</button>
         </div>
         <div id="cart-promo-msg" style="font-size: 11.5px; margin-top: -8px; margin-bottom: 12px; display: none;"></div>
 
         <!-- Discount row (hidden by default) -->
         <div class="cart-summary-row" id="cart-promo-row" style="display: none; margin-bottom: 8px; color: var(--status-success);">
-          <span style="font-size: 13.5px; font-weight: 500;">Chegirma (NEXTGEN):</span>
+          <span style="font-size: 13.5px; font-weight: 500;">Chegirma (INFINESHOP):</span>
           <span id="cart-discount-value" style="font-weight: 700;">-$0.00</span>
         </div>
 
@@ -564,8 +564,8 @@
       <div class="footer-grid">
         <div>
           <div class="header-brand" style="margin-bottom: 14px;">
-            <span class="brand-symbol">N</span>
-            <span>NEXTGEN</span>
+            <span class="brand-symbol">I</span>
+            <span>INFINESHOP</span>
           </div>
           <p style="color: var(--text-secondary); font-size: 13.5px; line-height: 1.6; max-width: 280px;">
             Zamonaviy shahar hayoti uchun qulay, bardoshli va minimalist kiyimlar kolleksiyasi.
@@ -613,7 +613,7 @@
       </div>
 
       <div class="footer-bottom">
-        <div>© 2026 Nextgen Clothing Store. Barcha huquqlar himoyalangan.</div>
+        <div>© 2026 InfineShop Clothing Store. Barcha huquqlar himoyalangan.</div>
         <div class="footer-payments">
           <span class="payment-badge">CLICK</span>
           <span class="payment-badge">PAYME</span>

@@ -5,7 +5,7 @@
 
 import { getCart, getCartSummary, updateCartQty, removeFromCart, createOrder, getWishlist, showToast } from './storage.js';
 
-let appliedPromo = null; // { code: 'NEXTGEN', discountPercent: 10 }
+let appliedPromo = null; // { code: 'INFINESHOP', discountPercent: 10 }
 
 export function initCartDrawer() {
   const overlay = document.getElementById('cart-drawer-overlay');
@@ -106,10 +106,10 @@ function initPromoCode() {
     const code = promoInput.value.trim().toUpperCase();
     if (!code) return;
 
-    if (code === 'NEXTGEN') {
-      appliedPromo = { code: 'NEXTGEN', discountPercent: 10 };
+    if (code === 'INFINESHOP' || code === 'NEXTGEN') {
+      appliedPromo = { code: 'INFINESHOP', discountPercent: 10 };
       if (promoMsg) {
-        promoMsg.textContent = "✓ 'NEXTGEN' kuponi faollashtirildi: -10% chegirma!";
+        promoMsg.textContent = "✓ 'INFINESHOP' kuponi faollashtirildi: -10% chegirma!";
         promoMsg.style.color = "var(--status-success)";
         promoMsg.style.display = "block";
       }

@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Admin Dashboard — Nextgen Minimalist Store</title>
+  <title>Admin Dashboard — InfineShop Store</title>
   <script>
     (function() {
-      const theme = localStorage.getItem('nextgen_theme') || 'light';
+      const theme = localStorage.getItem('infineshop_theme') || localStorage.getItem('nextgen_theme') || 'light';
       document.documentElement.setAttribute('data-theme', theme);
     })();
   </script>
@@ -72,8 +72,8 @@
       <div class="admin-header-inner">
         <div style="display: flex; align-items: center; gap: 14px;">
           <a href="index.html" class="header-brand">
-            <span class="brand-symbol">N</span>
-            <span>NEXTGEN</span>
+            <span class="brand-symbol">I</span>
+            <span>INFINESHOP</span>
           </a>
           <span style="background-color: var(--text-primary); color: #FFFFFF; font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: var(--radius-pill); text-transform: uppercase;">Admin</span>
         </div>
