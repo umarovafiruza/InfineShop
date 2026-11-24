@@ -1,0 +1,15 @@
+# Operating System files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Logs & temp files
+*.log
+*.tmp
+
+# Editor & IDE files
+.vscode/
+.idea/
+
+# Local cache / agent session files
+.gemini/

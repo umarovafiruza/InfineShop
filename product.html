@@ -1,0 +1,631 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nextgen — Minimalist Kiyim Do'koni</title>
+  <script>
+    (function() {
+      const theme = localStorage.getItem('nextgen_theme') || 'light';
+      document.documentElement.setAttribute('data-theme', theme);
+    })();
+  </script>
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/pages.css">
+</head>
+<body>
+
+  <!-- Top Announcement Bar -->
+  <div class="top-announcement-bar">
+    <span>✨ 2026 Yangi kolleksiya sotuvda</span>
+    <span class="announcement-highlight">Kod: NEXTGEN (-10%)</span>
+    <span>$75 dan yuqori xaridlarga bepul kuryer!</span>
+  </div>
+
+  <!-- ========================================================================
+       1. Header & Navigation (Two-Row Architecture)
+       ======================================================================== -->
+  <header class="site-header" id="site-header">
+    <div class="container">
+      <!-- Top Row -->
+      <div class="header-top">
+        <div style="display: flex; align-items: center; gap: 14px;">
+          <a href="index.html" class="header-brand">
+            <span class="brand-symbol">N</span>
+            <span>NEXTGEN</span>
+          </a>
+        </div>
+
+        <div class="header-actions">
+          <a href="index.html" class="header-link">Katalog</a>
+          <a href="admin.html" class="header-link" style="color: var(--text-primary); font-weight: 600;">Admin Panel</a>
+          
+          <!-- Theme Toggle Button -->
+          <button type="button" class="btn-icon" data-action="toggle-theme" title="Mavzuni almashtirish (Kun/Tun)">
+            <span class="theme-toggle-icon"></span>
+          </button>
+
+          <!-- Wishlist Button with Badge -->
+          <div class="wishlist-btn-wrapper">
+            <a href="index.html?filter=wishlist" class="btn-icon" id="header-wishlist-btn" title="Sevimlilar">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+              </svg>
+              <span class="wishlist-badge" style="display: none;">0</span>
+            </a>
+          </div>
+
+          <!-- Cart Button -->
+          <div class="cart-btn-wrapper">
+            <button type="button" class="btn-icon" data-action="open-cart" title="Savat">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-2z"></path>
+                <line x1="3" y1="6" x2="21" y2="6"></line>
+                <path d="M16 10a4 4 0 0 1-8 0"></path>
+              </svg>
+              <span class="cart-badge" style="display: none;">0</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom Row -->
+      <div class="header-bottom">
+        <div class="header-nav-left">
+          <button type="button" class="header-dropdown-btn">
+            <span>Kategoriyalar</span>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+          </button>
+          <a href="index.html" class="header-link" style="font-weight: 500;">Yangi Kolleksiya</a>
+        </div>
+
+        <!-- Pill Search Input -->
+        <div class="header-search">
+          <span class="search-icon">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+          </span>
+          <input type="text" id="header-search-input" class="search-input" placeholder="Kiyimlar, xudilar yoki rang bo'yicha qidiring..." />
+        </div>
+
+        <!-- Category Chips -->
+        <div class="header-chips">
+          <a href="index.html?cat=All" class="chip">Hammasi</a>
+          <a href="index.html?cat=Men" class="chip active">Erkaklar</a>
+          <a href="index.html?cat=Women" class="chip">Ayollar</a>
+          <a href="index.html?cat=Children" class="chip">Bolalar</a>
+          <a href="index.html?cat=Brands" class="chip">Brendlar</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ========================================================================
+       2. Mahsulot Sahifasi Asosiy Qismi (PDP)
+       ======================================================================== -->
+  <main class="product-page-main">
+    <div class="container">
+      
+      <!-- Breadcrumb Navigation -->
+      <nav class="breadcrumb" id="pdp-breadcrumb">
+        <a href="index.html">Bosh sahifa</a>
+        <span class="breadcrumb-sep">/</span>
+        <a href="index.html?cat=Men" id="bc-category">Men</a>
+        <span class="breadcrumb-sep">/</span>
+        <span id="bc-subcategory" style="color: var(--text-secondary);">Man Fashion</span>
+        <span class="breadcrumb-sep">/</span>
+        <span id="bc-title" style="color: var(--text-primary); font-weight: 500;">Loose Fit Hoodie</span>
+      </nav>
+
+      <!-- 2-Column Hero Grid -->
+      <section class="pdp-hero-grid">
+        
+        <!-- Left: Gallery -->
+        <div class="pdp-gallery">
+          <div class="gallery-main-wrapper">
+            <!-- Story Indicator Bars -->
+            <div class="gallery-story-indicators" id="story-indicators">
+              <!-- Dynamically rendered -->
+            </div>
+            <img id="gallery-main-img" src="" alt="Mahsulot surati" class="gallery-main-img" />
+          </div>
+
+          <!-- Thumbnails -->
+          <div class="gallery-thumbnails" id="gallery-thumbnails">
+            <!-- Dynamically rendered -->
+          </div>
+        </div>
+
+        <!-- Right: Buy Box -->
+        <div class="pdp-buy-box">
+          <div class="pdp-header-info">
+            <span class="pdp-category-tag" id="pdp-category-tag">Man Fashion</span>
+            <h1 class="pdp-title" id="pdp-title">Loose Fit Hoodie</h1>
+            
+            <div class="pdp-price-wrapper">
+              <span class="pdp-current-price" id="pdp-price">$24.99</span>
+              <span class="pdp-old-price" id="pdp-old-price">$49.99</span>
+              <span class="badge-sale" id="pdp-discount-badge">-50%</span>
+            </div>
+          </div>
+
+          <!-- Urgent Delivery Alert with Live Timer -->
+          <div class="pdp-delivery-alert">
+            <span class="delivery-timer-icon">⚡</span>
+            <span>Ertaga yetkazib berish uchun <strong class="delivery-countdown-time" id="delivery-timer">02:30:25</strong> ichida buyurtma bering!</span>
+          </div>
+
+          <!-- Color Swatches -->
+          <div class="pdp-option-group">
+            <div class="option-group-label">
+              <span>Rang: <span class="option-label-value" id="selected-color-label">Jet Black</span></span>
+            </div>
+            <div class="color-swatches" id="color-swatches-container">
+              <!-- Dynamically populated -->
+            </div>
+          </div>
+
+          <!-- Size Selector -->
+          <div class="pdp-option-group">
+            <div class="option-group-label">
+              <span>O'lcham: <span class="option-label-value" id="selected-size-label">M</span></span>
+              <span class="size-guide-link" id="open-size-guide">O'lchamlar jadvali (Size Guide)</span>
+            </div>
+            <div class="size-pills-row" id="size-pills-container">
+              <!-- Dynamically populated -->
+            </div>
+          </div>
+
+          <!-- Action Row -->
+          <div class="pdp-actions-row">
+            <button type="button" class="btn btn-primary pdp-add-to-cart-btn" id="add-to-cart-btn">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-2z"></path>
+                <line x1="3" y1="6" x2="21" y2="6"></line>
+                <path d="M16 10a4 4 0 0 1-8 0"></path>
+              </svg>
+              <span>Savatga qo'shish</span>
+            </button>
+            <button type="button" class="btn-icon pdp-wishlist-btn" id="pdp-wishlist-btn" title="Sevimlilarga qo'shish">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+              </svg>
+            </button>
+          </div>
+
+          <!-- Trust Badges Grid -->
+          <div class="trust-badges-grid">
+            <div class="trust-badge-item">
+              <span class="trust-badge-icon">🛡️</span>
+              <div class="trust-badge-text">100% Original kafolati</div>
+            </div>
+            <div class="trust-badge-item">
+              <span class="trust-badge-icon">🚚</span>
+              <div class="trust-badge-text">24 soatda tezkor kuryer</div>
+            </div>
+            <div class="trust-badge-item">
+              <span class="trust-badge-icon">🔄</span>
+              <div class="trust-badge-text">14 kun bepul qaytarish</div>
+            </div>
+            <div class="trust-badge-item">
+              <span class="trust-badge-icon">💳</span>
+              <div class="trust-badge-text">Click / Payme / Naqd to'lov</div>
+            </div>
+          </div>
+
+          <!-- Accordions (Description & Shipping) -->
+          <div class="pdp-accordions" style="margin-top: 10px;">
+            <!-- Accordion 1: Description -->
+            <div class="accordion-item active" id="acc-desc">
+              <button type="button" class="accordion-header" data-accordion="acc-desc">
+                <span>Mahsulot tavsifi & Bichimi</span>
+                <span class="accordion-icon">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+                </span>
+              </button>
+              <div class="accordion-body">
+                <p id="pdp-full-description" style="margin-bottom: 12px;"></p>
+                <ul id="pdp-details-list" style="list-style-type: disc; padding-left: 20px; display: flex; flex-direction: column; gap: 6px;">
+                  <!-- Bullets -->
+                </ul>
+              </div>
+            </div>
+
+            <!-- Accordion 2: Shipping & Returns -->
+            <div class="accordion-item" id="acc-shipping">
+              <button type="button" class="accordion-header" data-accordion="acc-shipping">
+                <span>Yetkazib berish va Qaytarish shartlari</span>
+                <span class="accordion-icon">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+                </span>
+              </button>
+              <div class="accordion-body">
+                <div class="shipping-grid">
+                  <div class="shipping-card">
+                    <span class="shipping-card-icon">📦</span>
+                    <div>
+                      <div class="shipping-card-title">Qadoqlash</div>
+                      <div class="shipping-card-desc" id="shipping-package">Regular Eco Package</div>
+                    </div>
+                  </div>
+                  <div class="shipping-card">
+                    <span class="shipping-card-icon">🚚</span>
+                    <div>
+                      <div class="shipping-card-title">Yetkazish muddati</div>
+                      <div class="shipping-card-desc" id="shipping-time">3-4 ish kuni</div>
+                    </div>
+                  </div>
+                  <div class="shipping-card">
+                    <span class="shipping-card-icon">📅</span>
+                    <div>
+                      <div class="shipping-card-title">Kutilayotgan sana</div>
+                      <div class="shipping-card-desc" id="shipping-arrival">10 - 12 Oktyabr</div>
+                    </div>
+                  </div>
+                  <div class="shipping-card">
+                    <span class="shipping-card-icon">↩️</span>
+                    <div>
+                      <div class="shipping-card-title">14 kunlik qaytarish</div>
+                      <div class="shipping-card-desc">Barcha tovarlar uchun bepul</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- ====================================================================
+           3. Reyting va Sharhlar (Rating & Reviews)
+           ==================================================================== -->
+      <section class="reviews-section">
+        <div class="reviews-section-header">
+          <h2 class="section-title" style="font-size: var(--font-size-h2); margin-bottom: 8px;">Reyting va Sharhlar</h2>
+          <p style="color: var(--text-secondary); font-size: var(--font-size-sm);">Xaridorlarimizning ushbu kiyim haqidagi haqqoniy fikrlari</p>
+        </div>
+
+        <div class="reviews-grid">
+          <!-- Left: Big score & Bars -->
+          <div class="reviews-summary">
+            <div class="rating-score-block">
+              <span class="rating-huge-number">4,5</span>
+              <div class="rating-score-meta">
+                <div class="rating-stars-row">★★★★★</div>
+                <span class="rating-count-text">50 ta baho asosida</span>
+              </div>
+            </div>
+
+            <!-- Horizontal bars -->
+            <div class="rating-bars-list">
+              <div class="rating-bar-row">
+                <span class="rating-bar-label">5 yulduz</span>
+                <div class="rating-progress-track">
+                  <div class="rating-progress-fill" style="width: 76%;"></div>
+                </div>
+                <span>76%</span>
+              </div>
+              <div class="rating-bar-row">
+                <span class="rating-bar-label">4 yulduz</span>
+                <div class="rating-progress-track">
+                  <div class="rating-progress-fill" style="width: 18%;"></div>
+                </div>
+                <span>18%</span>
+              </div>
+              <div class="rating-bar-row">
+                <span class="rating-bar-label">3 yulduz</span>
+                <div class="rating-progress-track">
+                  <div class="rating-progress-fill" style="width: 4%;"></div>
+                </div>
+                <span>4%</span>
+              </div>
+              <div class="rating-bar-row">
+                <span class="rating-bar-label">2 yulduz</span>
+                <div class="rating-progress-track">
+                  <div class="rating-progress-fill" style="width: 1%;"></div>
+                </div>
+                <span>1%</span>
+              </div>
+              <div class="rating-bar-row">
+                <span class="rating-bar-label">1 yulduz</span>
+                <div class="rating-progress-track">
+                  <div class="rating-progress-fill" style="width: 1%;"></div>
+                </div>
+                <span>1%</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Carousel Card -->
+          <div class="reviews-carousel-wrapper">
+            <div class="review-carousel-top">
+              <div class="review-author-info">
+                <img id="review-avatar" src="" alt="Mijoz avatari" class="review-author-avatar" />
+                <div>
+                  <h4 class="review-author-name" id="review-author-name">Samantha Lee</h4>
+                  <span class="review-author-badge">
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                    Xaridi tasdiqlangan
+                  </span>
+                </div>
+              </div>
+
+              <div class="review-carousel-nav">
+                <button type="button" class="review-nav-btn" id="review-prev-btn" title="Oldingi">‹</button>
+                <button type="button" class="review-nav-btn" id="review-next-btn" title="Keyingi">›</button>
+              </div>
+            </div>
+
+            <div class="rating-stars-row" id="review-stars">★★★★★</div>
+            <h4 class="review-content-title" id="review-title">Sifati kutilganidan ham a'lo!</h4>
+            <p class="review-content-text" id="review-comment">Hudi haqiqatan juda yumshoq va zich ekan...</p>
+            <span class="review-date-text" id="review-date">14 Oktyabr, 2026</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- ====================================================================
+           4. "You might also like" Section
+           ==================================================================== -->
+      <section class="related-products-section">
+        <h2 class="section-title">Sizga yoqishi mumkin</h2>
+        <div class="products-grid-4" id="related-products-grid">
+          <!-- Dynamically populated cards -->
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- ========================================================================
+       5. Mobile Sticky Bottom Action Bar
+       ======================================================================== -->
+  <div class="mobile-sticky-buy-bar">
+    <div>
+      <div style="font-size: 11px; color: var(--text-secondary); text-transform: uppercase;">Jami narx</div>
+      <div class="mobile-bar-price" id="mobile-bar-price">$24.99</div>
+    </div>
+    <button type="button" class="btn btn-primary" id="mobile-add-to-cart-btn" style="padding: 12px 28px;">
+      Savatga qo'shish
+    </button>
+  </div>
+
+  <!-- ========================================================================
+       6. Slide-over Cart Drawer
+       ======================================================================== -->
+  <div class="cart-drawer-overlay" id="cart-drawer-overlay">
+    <div class="cart-drawer">
+      <div class="cart-drawer-header">
+        <h3 class="cart-drawer-title">
+          <span>Savat</span>
+          <span id="cart-drawer-count" style="color: var(--text-secondary); font-size: 16px;">(0)</span>
+        </h3>
+        <button type="button" class="btn-icon" data-action="close-cart" title="Yopish">✕</button>
+      </div>
+
+      <div class="cart-drawer-items" id="cart-drawer-items">
+        <!-- Rendered by cart.js -->
+      </div>
+
+      <div class="cart-drawer-footer">
+        <!-- Free Shipping Tracker -->
+        <div class="cart-shipping-tracker">
+          <div class="shipping-tracker-label" id="shipping-tracker-text">
+            <span>Bepul yetkazishgacha yana $75.00 qoldi</span>
+            <span>0%</span>
+          </div>
+          <div class="shipping-progress-track">
+            <div class="shipping-progress-bar" id="shipping-tracker-bar" style="width: 0%;"></div>
+          </div>
+        </div>
+
+        <!-- Promo Code Box -->
+        <div style="display: flex; gap: 8px; margin-bottom: 14px;">
+          <input type="text" id="cart-promo-input" placeholder="Promokod (NEXTGEN)" style="flex: 1; padding: 8px 14px; border: 1px solid var(--border-default); border-radius: var(--radius-pill); font-size: 13px; text-transform: uppercase;" />
+          <button type="button" id="cart-promo-btn" class="btn btn-secondary" style="padding: 8px 16px; font-size: 13px;">Qo'llash</button>
+        </div>
+        <div id="cart-promo-msg" style="font-size: 11.5px; margin-top: -8px; margin-bottom: 12px; display: none;"></div>
+
+        <!-- Discount row (hidden by default) -->
+        <div class="cart-summary-row" id="cart-promo-row" style="display: none; margin-bottom: 8px; color: var(--status-success);">
+          <span style="font-size: 13.5px; font-weight: 500;">Chegirma (NEXTGEN):</span>
+          <span id="cart-discount-value" style="font-weight: 700;">-$0.00</span>
+        </div>
+
+        <div class="cart-summary-row">
+          <span class="cart-total-label">Oraliq summa:</span>
+          <span class="cart-total-value" id="cart-total-value">$0.00</span>
+        </div>
+        <button type="button" class="btn btn-primary" id="cart-checkout-btn" style="width: 100%; height: 50px;">
+          Buyurtmani rasmiylashtirish
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       Checkout Modal (Buyurtma berish modali)
+       ======================================================================== -->
+  <div class="modal-overlay" id="checkout-modal">
+    <div class="modal-card" style="max-width: 500px;">
+      <div class="modal-header">
+        <h3 class="modal-title">Buyurtmani rasmiylashtirish</h3>
+        <button type="button" class="btn-icon" id="close-checkout-modal" title="Yopish">✕</button>
+      </div>
+
+      <!-- Form View -->
+      <div class="modal-body" id="checkout-form-container">
+        <div class="checkout-summary">
+          <div class="checkout-summary-row">
+            <span>Mahsulotlar:</span>
+            <span id="checkout-summary-count">0 ta</span>
+          </div>
+          <div class="checkout-summary-row">
+            <span>Yetkazib berish:</span>
+            <span style="color: var(--status-success); font-weight: 600;">Bepul (Toshkent bo'ylab)</span>
+          </div>
+          <div class="checkout-summary-row total">
+            <span>Jami to'lov:</span>
+            <span id="checkout-summary-total" style="font-size: 18px;">$0.00</span>
+          </div>
+        </div>
+
+        <form id="checkout-form">
+          <div class="form-group">
+            <label class="form-label" for="order-name">Ism va familiyangiz *</label>
+            <input type="text" id="order-name" class="form-input" placeholder="Masalan: Ali Valiyev" required />
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="order-phone">Telefon raqamingiz *</label>
+            <input type="tel" id="order-phone" class="form-input" placeholder="+998 90 123 45 67" required />
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="order-address">Yetkazib berish manzili *</label>
+            <textarea id="order-address" class="form-textarea" rows="2" placeholder="Shahar, tuman, ko'cha, uy raqami" required></textarea>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="order-note">Kuryer uchun izoh (ixtiyoriy)</label>
+            <input type="text" id="order-note" class="form-input" placeholder="Masalan: 2-podyezd, domofon kodi 45" />
+          </div>
+
+          <button type="submit" class="btn btn-primary" style="width: 100%; height: 50px; font-size: 16px; margin-top: 10px;">
+            Buyurtmani tasdiqlash
+          </button>
+        </form>
+      </div>
+
+      <!-- Success View -->
+      <div class="modal-body" id="checkout-success-container" style="display: none;">
+        <div class="checkout-success-view">
+          <div class="checkout-success-icon">✓</div>
+          <h3 style="font-size: 20px; font-weight: 700; margin-bottom: 8px;">Buyurtmangiz qabul qilindi!</h3>
+          <p style="color: var(--text-secondary); font-size: 14px; margin-bottom: 16px;">
+            Tez orada operatorimiz siz bilan bog'lanib, buyurtma tafsilotlarini tasdiqlaydi.
+          </p>
+          <div style="margin-bottom: 24px;">
+            <div style="font-size: 12px; color: var(--text-muted); text-transform: uppercase;">Buyurtma raqami:</div>
+            <div class="order-id-badge" id="success-order-id">ORD-0000</div>
+            <div style="font-size: 13px; color: var(--text-secondary); margin-top: 8px;">
+              Jami summa: <strong id="success-order-amount" style="color: var(--text-primary);">$0.00</strong>
+            </div>
+          </div>
+          <button type="button" class="btn btn-primary" id="continue-shopping-btn" style="width: 100%; height: 48px;">
+            Xaridni davom ettirish
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       7. Modal: Size Guide (O'lchamlar jadvali)
+       ======================================================================== -->
+  <div class="modal-overlay" id="size-guide-modal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 class="modal-title">O'lchamlar jadvali (Size Guide)</h3>
+        <button type="button" class="btn-icon" id="close-size-guide">✕</button>
+      </div>
+      <div class="modal-body">
+        <p style="font-size: 13px; color: var(--text-secondary); margin-bottom: 16px;">
+          Quyidagi parametrlar santimetrda (sm) keltirilgan. O'zingizga qulay o'lchamni tanlash uchun bel va ko'krak qafasingizni o'lchang.
+        </p>
+        <table class="size-table">
+          <thead>
+            <tr>
+              <th>O'lcham</th>
+              <th>Ko'krak (sm)</th>
+              <th>Bel (sm)</th>
+              <th>Uzunlik (sm)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>S</strong></td><td>92 - 96</td><td>76 - 80</td><td>68</td></tr>
+            <tr><td><strong>M</strong></td><td>97 - 102</td><td>81 - 86</td><td>70</td></tr>
+            <tr><td><strong>L</strong></td><td>103 - 108</td><td>87 - 92</td><td>72</td></tr>
+            <tr><td><strong>XL</strong></td><td>109 - 114</td><td>93 - 98</td><td>74</td></tr>
+            <tr><td><strong>XXL</strong></td><td>115 - 120</td><td>99 - 104</td><td>76</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       8. Footer
+       ======================================================================== -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="header-brand" style="margin-bottom: 14px;">
+            <span class="brand-symbol">N</span>
+            <span>NEXTGEN</span>
+          </div>
+          <p style="color: var(--text-secondary); font-size: 13.5px; line-height: 1.6; max-width: 280px;">
+            Zamonaviy shahar hayoti uchun qulay, bardoshli va minimalist kiyimlar kolleksiyasi.
+          </p>
+        </div>
+
+        <div>
+          <h4 class="footer-col-title">Do'kon</h4>
+          <div class="footer-links">
+            <a href="index.html?cat=Men">Erkaklar</a>
+            <a href="index.html?cat=Women">Ayollar</a>
+            <a href="index.html?cat=Children">Bolalar</a>
+            <a href="index.html?cat=Brands">Yangi to'plam</a>
+          </div>
+        </div>
+
+        <div>
+          <h4 class="footer-col-title">Yordam</h4>
+          <div class="footer-links">
+            <a href="#">Yetkazib berish</a>
+            <a href="#">Qaytarish va almashtirish</a>
+            <a href="#">O'lchamlar bo'yicha qo'llanma</a>
+            <a href="#">Bog'lanish</a>
+          </div>
+        </div>
+
+        <div>
+          <h4 class="footer-col-title">Kompaniya</h4>
+          <div class="footer-links">
+            <a href="#">Biz haqimizda</a>
+            <a href="#">Karyera</a>
+            <a href="#">Maxfiylik siyosati</a>
+            <a href="admin.html">Admin panel</a>
+          </div>
+        </div>
+
+        <div>
+          <h4 class="footer-col-title">Xabarnoma</h4>
+          <p class="footer-newsletter-text">Yangi chegirmalar va to'plamlardan birinchi bo'lib xabardor bo'ling.</p>
+          <form class="footer-newsletter-form" onsubmit="event.preventDefault(); alert('Obuna bo\'lganingiz uchun rahmat!');">
+            <input type="email" placeholder="Emailingizni kiriting" class="newsletter-input" required />
+            <button type="submit" class="btn btn-primary" style="padding: 10px 18px;">Obuna</button>
+          </form>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <div>© 2026 Nextgen Clothing Store. Barcha huquqlar himoyalangan.</div>
+        <div class="footer-payments">
+          <span class="payment-badge">CLICK</span>
+          <span class="payment-badge">PAYME</span>
+          <span class="payment-badge">UZCARD</span>
+          <span class="payment-badge">HUMO</span>
+          <span class="payment-badge">VISA</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script type="module" src="js/product.js"></script>
+</body>
+</html>

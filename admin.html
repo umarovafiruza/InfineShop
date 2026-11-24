@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Dashboard — Nextgen Minimalist Store</title>
+  <script>
+    (function() {
+      const theme = localStorage.getItem('nextgen_theme') || 'light';
+      document.documentElement.setAttribute('data-theme', theme);
+    })();
+  </script>
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <style>
+    .admin-header {
+      background-color: var(--bg-page);
+      border-bottom: 1px solid var(--border-default);
+      padding: 18px 0;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .admin-header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .admin-main {
+      padding: 36px 0 80px;
+    }
+    .order-items-badge {
+      display: inline-block;
+      background-color: var(--bg-surface);
+      padding: 2px 8px;
+      border-radius: var(--radius-xs);
+      font-size: 11.5px;
+      margin: 2px 0;
+    }
+    .action-btn-sm {
+      padding: 6px 12px;
+      font-size: 12px;
+      font-weight: 600;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border-default);
+      background-color: #FFFFFF;
+      cursor: pointer;
+      transition: all var(--transition-fast);
+    }
+    .action-btn-sm:hover {
+      background-color: var(--bg-surface);
+      border-color: var(--text-primary);
+    }
+    .action-btn-danger {
+      color: var(--badge-sale-text);
+      border-color: #FECACA;
+    }
+    .action-btn-danger:hover {
+      background-color: #FEE2E2;
+      border-color: var(--badge-sale-text);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ========================================================================
+       1. Admin Header
+       ======================================================================== -->
+  <header class="admin-header">
+    <div class="container">
+      <div class="admin-header-inner">
+        <div style="display: flex; align-items: center; gap: 14px;">
+          <a href="index.html" class="header-brand">
+            <span class="brand-symbol">N</span>
+            <span>NEXTGEN</span>
+          </a>
+          <span style="background-color: var(--text-primary); color: #FFFFFF; font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: var(--radius-pill); text-transform: uppercase;">Admin</span>
+        </div>
+
+        <div style="display: flex; align-items: center; gap: 16px;">
+          <!-- Theme Toggle Button -->
+          <button type="button" class="btn-icon" data-action="toggle-theme" title="Mavzuni almashtirish (Kun/Tun)">
+            <span class="theme-toggle-icon"></span>
+          </button>
+          <a href="index.html" class="btn btn-outline" style="padding: 8px 18px; font-size: 13px;">
+            ← Do'konga qaytish
+          </a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ========================================================================
+       2. Asosiy Dashboard Kontenti
+       ======================================================================== -->
+  <main class="admin-main">
+    <div class="container">
+      
+      <!-- Sarlavha -->
+      <div style="margin-bottom: 28px;">
+        <h1 style="font-size: 28px; font-weight: 700; letter-spacing: -0.02em; color: var(--text-primary); margin-bottom: 4px;">
+          Boshqaruv Paneli (Dashboard)
+        </h1>
+        <p style="color: var(--text-secondary); font-size: 14px;">
+          Do'kondagi mahsulotlar, mijozlar buyurtmalari va umumiy savdo statistikasi
+        </p>
+      </div>
+
+      <!-- KPI Stat Kartochkalari (4 ustun) -->
+      <div class="admin-stats-grid">
+        <div class="admin-stat-card">
+          <div class="admin-stat-icon">💰</div>
+          <div class="admin-stat-info">
+            <span class="admin-stat-val" id="stat-revenue">$0.00</span>
+            <span class="admin-stat-label">Jami savdo summasi</span>
+          </div>
+        </div>
+
+        <div class="admin-stat-card">
+          <div class="admin-stat-icon">📦</div>
+          <div class="admin-stat-info">
+            <span class="admin-stat-val" id="stat-orders-count">0</span>
+            <span class="admin-stat-label">Kelib tushgan buyurtmalar</span>
+          </div>
+        </div>
+
+        <div class="admin-stat-card">
+          <div class="admin-stat-icon">⚡</div>
+          <div class="admin-stat-info">
+            <span class="admin-stat-val" id="stat-pending-orders">0</span>
+            <span class="admin-stat-label">Yangi buyurtmalar</span>
+          </div>
+        </div>
+
+        <div class="admin-stat-card">
+          <div class="admin-stat-icon">👕</div>
+          <div class="admin-stat-info">
+            <span class="admin-stat-val" id="stat-products-count">0</span>
+            <span class="admin-stat-label">Faol mahsulotlar</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tablar (Buyurtmalar vs Mahsulotlar vs Telegram) -->
+      <div class="admin-nav-tabs">
+        <button type="button" class="admin-tab-btn active" id="tab-orders-btn">
+          Buyurtmalar ro'yxati (<span id="tab-orders-counter">0</span>)
+        </button>
+        <button type="button" class="admin-tab-btn" id="tab-products-btn">
+          Mahsulotlar boshqaruvi (<span id="tab-products-counter">0</span>)
+        </button>
+        <button type="button" class="admin-tab-btn" id="tab-telegram-btn">
+          📱 Telegram Bot
+        </button>
+      </div>
+
+      <!-- ====================================================================
+           TAB 1: Buyurtmalar Boshqaruvi
+           ==================================================================== -->
+      <div id="view-orders">
+        <!-- Order Filters Toolbar -->
+        <div style="display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 16px; flex-wrap: wrap;">
+          <div style="display: flex; gap: 8px;" id="order-status-chips">
+            <button type="button" class="chip active order-filter-chip" data-status="All">Barchasi</button>
+            <button type="button" class="chip order-filter-chip" data-status="Yangi">🟡 Yangi</button>
+            <button type="button" class="chip order-filter-chip" data-status="Tasdiqlangan">🔵 Tasdiqlangan</button>
+            <button type="button" class="chip order-filter-chip" data-status="Yetkazildi">🟢 Yetkazildi</button>
+          </div>
+          <div style="max-width: 280px; width: 100%;">
+            <input type="text" id="order-search-input" class="search-input" placeholder="Buyurtma ID yoki ism bo'yicha..." style="padding: 8px 16px;" />
+          </div>
+        </div>
+
+        <div class="admin-table-wrapper">
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>Buyurtma ID</th>
+                <th>Sana</th>
+                <th>Xaridor & Telefon</th>
+                <th>Yetkazish manzili</th>
+                <th>Tovar(lar)</th>
+                <th>Jami summa</th>
+                <th>Holat</th>
+              </tr>
+            </thead>
+            <tbody id="orders-table-body">
+              <!-- Dynamically populated by admin.js -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- ====================================================================
+           TAB 2: Mahsulotlar Boshqaruvi (CRUD)
+           ==================================================================== -->
+      <div id="view-products" style="display: none;">
+        <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 20px;">
+          <h3 style="font-size: 18px; font-weight: 700;">Do'kondagi kiyimlar</h3>
+          <button type="button" class="btn btn-primary" id="open-add-product-modal" style="padding: 10px 20px; font-size: 14px;">
+            + Yangi mahsulot qo'shish
+          </button>
+        </div>
+
+        <div class="admin-table-wrapper">
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>Rasm</th>
+                <th>Nomi & Brend</th>
+                <th>Kategoriya</th>
+                <th>Narx</th>
+                <th>O'lchamlar</th>
+                <th>Baho</th>
+                <th>Harakatlar</th>
+              </tr>
+            </thead>
+            <tbody id="products-table-body">
+              <!-- Dynamically populated by admin.js -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- ====================================================================
+           TAB 3: Telegram Bot Sozlamalari (V2 Plan)
+           ==================================================================== -->
+      <div id="view-telegram" style="display: none;">
+        <div style="max-width: 680px; margin: 0 auto; background-color: var(--bg-page); border: 1px solid var(--border-default); border-radius: var(--radius-xl); padding: 32px; box-shadow: var(--shadow-sm);">
+          
+          <div style="display: flex; align-items: center; gap: 14px; margin-bottom: 20px;">
+            <div style="width: 44px; height: 44px; border-radius: var(--radius-pill); background-color: #0088cc18; color: #0088cc; display: flex; align-items: center; justify-content: center; font-size: 22px;">
+              ✈️
+            </div>
+            <div>
+              <h3 style="font-size: 20px; font-weight: 700; color: var(--text-primary); margin-bottom: 2px;">
+                Telegram Bot Bildirishnomalari
+              </h3>
+              <p style="font-size: 13.5px; color: var(--text-secondary);">
+                Yangi buyurtmalar kelib tushganda avtomatik Telegram botingizga xabar yuborish
+              </p>
+            </div>
+          </div>
+
+          <form id="telegram-settings-form">
+            <!-- Toggle Checkbox -->
+            <div style="background-color: var(--bg-surface); padding: 16px; border-radius: var(--radius-md); margin-bottom: 24px; display: flex; align-items: center; justify-content: space-between;">
+              <div>
+                <strong style="font-size: 14.5px; color: var(--text-primary); display: block;">Xabarnomalarni faollashtirish</strong>
+                <span style="font-size: 12.5px; color: var(--text-secondary);">Har bir yangi buyurtma real vaqtda Telegramga jo'natiladi</span>
+              </div>
+              <label style="position: relative; display: inline-block; width: 44px; height: 24px; cursor: pointer;">
+                <input type="checkbox" id="telegram-enabled" style="opacity: 0; width: 0; height: 0;">
+                <span id="telegram-toggle-slider" style="position: absolute; inset: 0; background-color: #D1D5DB; border-radius: 24px; transition: 0.25s;"></span>
+              </label>
+            </div>
+
+            <!-- Bot Token -->
+            <div class="form-group" style="margin-bottom: 18px;">
+              <label class="form-label" for="telegram-token">
+                Bot Token *
+                <span style="font-weight: 400; color: var(--text-muted); font-size: 11px;">(@BotFather bergan API token)</span>
+              </label>
+              <input type="text" id="telegram-token" class="form-input" placeholder="Masalan: 1234567890:ABCdefGhIJKlmNoPQRstUVwxyZ" autocomplete="off" />
+            </div>
+
+            <!-- Chat ID -->
+            <div class="form-group" style="margin-bottom: 28px;">
+              <label class="form-label" for="telegram-chat-id">
+                Chat ID / Guruh ID *
+                <span style="font-weight: 400; color: var(--text-muted); font-size: 11px;">(Sizning ID yoki guruh ID raqamingiz)</span>
+              </label>
+              <input type="text" id="telegram-chat-id" class="form-input" placeholder="Masalan: 987654321 yoki -100123456789" autocomplete="off" />
+            </div>
+
+            <!-- Actions -->
+            <div style="display: flex; gap: 12px; align-items: center; flex-wrap: wrap;">
+              <button type="submit" class="btn btn-primary" style="padding: 12px 24px; font-size: 14px;">
+                💾 Sozlamalarni saqlash
+              </button>
+              <button type="button" class="btn btn-secondary" id="telegram-test-btn" style="padding: 12px 20px; font-size: 14px;">
+                🔔 Test xabar yuborish
+              </button>
+            </div>
+          </form>
+
+          <!-- Step by Step Setup Guide -->
+          <div style="margin-top: 32px; padding-top: 24px; border-top: 1px solid var(--border-light);">
+            <h4 style="font-size: 14px; font-weight: 700; color: var(--text-primary); margin-bottom: 12px;">
+              📘 Botni ulash bo'yicha qisqa yo'riqnoma:
+            </h4>
+            <ol style="padding-left: 20px; font-size: 13px; color: var(--text-secondary); line-height: 1.6;">
+              <li style="margin-bottom: 6px;">Telegramda <strong>@BotFather</strong> ga kiring va <code>/newbot</code> buyrug'i orqali yangi bot yarating.</li>
+              <li style="margin-bottom: 6px;">BotFather taqdim etgan <strong>HTTP API Token</strong>ni yuqoridagi maydonga kiriting.</li>
+              <li style="margin-bottom: 6px;">O'zingiz yaratgan botingizga kiring va <strong>/start</strong> tugmasini bosing.</li>
+              <li style="margin-bottom: 6px;">O'z Chat ID raqamingizni bilish uchun <strong>@userinfobot</strong> ga <code>/start</code> yuboring va ID raqamingizni nusxalang.</li>
+              <li>"Test xabar yuborish" tugmasini bosib tekshirib ko'ring!</li>
+            </ol>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- ========================================================================
+       3. Modal: Mahsulot qo'shish / tahrirlash (CRUD Modal)
+       ======================================================================== -->
+  <div class="modal-overlay" id="product-modal">
+    <div class="modal-card" style="max-width: 580px;">
+      <div class="modal-header">
+        <h3 class="modal-title" id="product-modal-title">Yangi mahsulot qo'shish</h3>
+        <button type="button" class="btn-icon" id="close-product-modal">✕</button>
+      </div>
+      <div class="modal-body">
+        <form id="product-form">
+          <input type="hidden" id="form-product-id" />
+
+          <div class="form-group">
+            <label class="form-label" for="form-title">Kiyim nomi *</label>
+            <input type="text" id="form-title" class="form-input" placeholder="Masalan: Oversized Fleece Hoodie" required />
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label" for="form-category">Kategoriya *</label>
+              <select id="form-category" class="form-select" required>
+                <option value="Men">Erkaklar (Men)</option>
+                <option value="Women">Ayollar (Women)</option>
+                <option value="Children">Bolalar (Children)</option>
+                <option value="Brands">Brendlar (Brands)</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="form-subcategory">Subkategoriya</label>
+              <input type="text" id="form-subcategory" class="form-input" placeholder="Masalan: Streetwear" />
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label" for="form-price">Joriy narx ($) *</label>
+              <input type="number" step="0.01" id="form-price" class="form-input" placeholder="29.99" required />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="form-old-price">Eski narx ($)</label>
+              <input type="number" step="0.01" id="form-old-price" class="form-input" placeholder="45.00" />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="form-image">Rasm URL manzili *</label>
+            <input type="url" id="form-image" class="form-input" placeholder="https://images.unsplash.com/..." required />
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Mavjud o'lchamlar</label>
+            <div style="display: flex; gap: 16px; margin-top: 4px;">
+              <label style="display: flex; align-items: center; gap: 6px; font-size: 14px; cursor: pointer;">
+                <input type="checkbox" name="form-sizes" value="S" checked /> S
+              </label>
+              <label style="display: flex; align-items: center; gap: 6px; font-size: 14px; cursor: pointer;">
+                <input type="checkbox" name="form-sizes" value="M" checked /> M
+              </label>
+              <label style="display: flex; align-items: center; gap: 6px; font-size: 14px; cursor: pointer;">
+                <input type="checkbox" name="form-sizes" value="L" checked /> L
+              </label>
+              <label style="display: flex; align-items: center; gap: 6px; font-size: 14px; cursor: pointer;">
+                <input type="checkbox" name="form-sizes" value="XL" checked /> XL
+              </label>
+              <label style="display: flex; align-items: center; gap: 6px; font-size: 14px; cursor: pointer;">
+                <input type="checkbox" name="form-sizes" value="XXL" checked /> XXL
+              </label>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="form-desc">Mahsulot tavsifi</label>
+            <textarea id="form-desc" class="form-textarea" rows="3" placeholder="Kiyim matosi, bichimi va xususiyatlari haqida..."></textarea>
+          </div>
+
+          <button type="submit" class="btn btn-primary" style="width: 100%; height: 48px; margin-top: 10px;">
+            Saqlash
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="js/admin.js"></script>
+</body>
+</html>
