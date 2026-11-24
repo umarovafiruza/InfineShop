@@ -145,7 +145,12 @@ function renderOrdersTable(orders) {
     tbody.innerHTML = `
       <tr>
         <td colspan="7" style="text-align: center; padding: 48px 20px; color: var(--text-secondary);">
-          <div style="font-size: 32px; margin-bottom: 8px; opacity: 0.5;">📭</div>
+          <div style="display: flex; justify-content: center; margin-bottom: 12px; color: var(--text-muted);">
+            <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="22 12 16 12 14 15 10 15 8 12 2 12"/>
+              <path d="M5.45 5.11L2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/>
+            </svg>
+          </div>
           <p style="font-weight: 600; color: var(--text-primary);">Mos buyurtmalar topilmadi</p>
           <p style="font-size: 13px;">Boshqa filtr yoki qidiruv so'zini sinab ko'ring.</p>
         </td>
@@ -187,9 +192,9 @@ function renderOrdersTable(orders) {
         </td>
         <td>
           <select class="form-select order-status-select" data-order-id="${order.orderId}" style="padding: 6px 10px; font-size: 12px; font-weight: 600;">
-            <option value="Yangi" ${order.status === 'Yangi' ? 'selected' : ''}>🟡 Yangi</option>
-            <option value="Tasdiqlangan" ${order.status === 'Tasdiqlangan' ? 'selected' : ''}>🔵 Tasdiqlangan</option>
-            <option value="Yetkazildi" ${order.status === 'Yetkazildi' ? 'selected' : ''}>🟢 Yetkazildi</option>
+            <option value="Yangi" ${order.status === 'Yangi' ? 'selected' : ''}>Yangi</option>
+            <option value="Tasdiqlangan" ${order.status === 'Tasdiqlangan' ? 'selected' : ''}>Tasdiqlangan</option>
+            <option value="Yetkazildi" ${order.status === 'Yetkazildi' ? 'selected' : ''}>Yetkazildi</option>
           </select>
         </td>
       </tr>
@@ -449,17 +454,17 @@ function initTelegramSettings() {
       // Vaqtincha test uchun saqlab turamiz
       saveTelegramConfig({ botToken, chatId, isEnabled: true });
 
-      const testMsg = `🚀 <b>InfineShop Store — Sinov Xabari</b>\n\n` +
+      const testMsg = `<b>InfineShop Store — Sinov Xabari</b>\n\n` +
         `Tabriklaymiz! Telegram Bot xabarnomalari muvaffaqiyatli ishga tushirildi.\n` +
         `Endi har bir yangi buyurtma real vaqtda ushbu chatga yuboriladi.\n\n` +
-        `🕒 <b>Vaqt:</b> ${new Date().toLocaleString('uz-UZ')}`;
+        `<b>Vaqt:</b> ${new Date().toLocaleString('uz-UZ')}`;
 
       testBtn.disabled = true;
       testBtn.textContent = "Yuborilmoqda...";
 
       const res = await sendTelegramMessage(testMsg);
       testBtn.disabled = false;
-      testBtn.textContent = "🔔 Test xabar yuborish";
+      testBtn.textContent = "Test xabar yuborish";
 
       if (res && res.success) {
         showToast("Telegramga test xabar muvaffaqiyatli yuborildi!", 'success');

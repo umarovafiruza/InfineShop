@@ -112,7 +112,11 @@
       <!-- KPI Stat Kartochkalari (4 ustun) -->
       <div class="admin-stats-grid">
         <div class="admin-stat-card">
-          <div class="admin-stat-icon">💰</div>
+          <div class="admin-stat-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 1v22M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>
+            </svg>
+          </div>
           <div class="admin-stat-info">
             <span class="admin-stat-val" id="stat-revenue">$0.00</span>
             <span class="admin-stat-label">Jami savdo summasi</span>
@@ -120,7 +124,11 @@
         </div>
 
         <div class="admin-stat-card">
-          <div class="admin-stat-icon">📦</div>
+          <div class="admin-stat-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-2zM3 6h18M16 10a4 4 0 0 1-8 0"/>
+            </svg>
+          </div>
           <div class="admin-stat-info">
             <span class="admin-stat-val" id="stat-orders-count">0</span>
             <span class="admin-stat-label">Kelib tushgan buyurtmalar</span>
@@ -128,7 +136,11 @@
         </div>
 
         <div class="admin-stat-card">
-          <div class="admin-stat-icon">⚡</div>
+          <div class="admin-stat-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>
+            </svg>
+          </div>
           <div class="admin-stat-info">
             <span class="admin-stat-val" id="stat-pending-orders">0</span>
             <span class="admin-stat-label">Yangi buyurtmalar</span>
@@ -136,7 +148,11 @@
         </div>
 
         <div class="admin-stat-card">
-          <div class="admin-stat-icon">👕</div>
+          <div class="admin-stat-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/>
+            </svg>
+          </div>
           <div class="admin-stat-info">
             <span class="admin-stat-val" id="stat-products-count">0</span>
             <span class="admin-stat-label">Faol mahsulotlar</span>
@@ -153,7 +169,7 @@
           Mahsulotlar boshqaruvi (<span id="tab-products-counter">0</span>)
         </button>
         <button type="button" class="admin-tab-btn" id="tab-telegram-btn">
-          📱 Telegram Bot
+          Telegram Bot
         </button>
       </div>
 
@@ -165,9 +181,9 @@
         <div style="display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 16px; flex-wrap: wrap;">
           <div style="display: flex; gap: 8px;" id="order-status-chips">
             <button type="button" class="chip active order-filter-chip" data-status="All">Barchasi</button>
-            <button type="button" class="chip order-filter-chip" data-status="Yangi">🟡 Yangi</button>
-            <button type="button" class="chip order-filter-chip" data-status="Tasdiqlangan">🔵 Tasdiqlangan</button>
-            <button type="button" class="chip order-filter-chip" data-status="Yetkazildi">🟢 Yetkazildi</button>
+            <button type="button" class="chip order-filter-chip" data-status="Yangi">Yangi</button>
+            <button type="button" class="chip order-filter-chip" data-status="Tasdiqlangan">Tasdiqlangan</button>
+            <button type="button" class="chip order-filter-chip" data-status="Yetkazildi">Yetkazildi</button>
           </div>
           <div style="max-width: 280px; width: 100%;">
             <input type="text" id="order-search-input" class="search-input" placeholder="Buyurtma ID yoki ism bo'yicha..." style="padding: 8px 16px;" />
@@ -279,10 +295,10 @@
             <!-- Actions -->
             <div style="display: flex; gap: 12px; align-items: center; flex-wrap: wrap;">
               <button type="submit" class="btn btn-primary" style="padding: 12px 24px; font-size: 14px;">
-                💾 Sozlamalarni saqlash
+                Sozlamalarni saqlash
               </button>
               <button type="button" class="btn btn-secondary" id="telegram-test-btn" style="padding: 12px 20px; font-size: 14px;">
-                🔔 Test xabar yuborish
+                Test xabar yuborish
               </button>
             </div>
           </form>
@@ -290,7 +306,7 @@
           <!-- Step by Step Setup Guide -->
           <div style="margin-top: 32px; padding-top: 24px; border-top: 1px solid var(--border-light);">
             <h4 style="font-size: 14px; font-weight: 700; color: var(--text-primary); margin-bottom: 12px;">
-              📘 Botni ulash bo'yicha qisqa yo'riqnoma:
+              Botni ulash bo'yicha qisqa yo'riqnoma:
             </h4>
             <ol style="padding-left: 20px; font-size: 13px; color: var(--text-secondary); line-height: 1.6;">
               <li style="margin-bottom: 6px;">Telegramda <strong>@BotFather</strong> ga kiring va <code>/newbot</code> buyrug'i orqali yangi bot yarating.</li>
