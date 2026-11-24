@@ -4,6 +4,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>InfineShop — Zamonaviy Minimalist Kiyim Do'koni</title>
+  <link rel="icon" type="image/png" href="assets/logo.png">
+  <link rel="apple-touch-icon" href="assets/logo.png">
   <script>
     (function() {
       const theme = localStorage.getItem('infineshop_theme') || localStorage.getItem('nextgen_theme') || 'light';
@@ -104,6 +106,26 @@
       border-color: var(--text-primary);
     }
 
+    .hero-banner-badge {
+      position: absolute;
+      right: 56px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 180px;
+      height: 180px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+      opacity: 0.95;
+      animation: floatBadge 6s ease-in-out infinite;
+    }
+
+    @keyframes floatBadge {
+      0%, 100% { transform: translateY(-50%) translateY(0px); }
+      50% { transform: translateY(-50%) translateY(-8px); }
+    }
+
     @media (max-width: 768px) {
       .hero-banner {
         padding: 40px 24px;
@@ -111,6 +133,9 @@
       }
       .hero-title {
         font-size: 28px;
+      }
+      .hero-banner-badge {
+        display: none !important;
       }
     }
   </style>
@@ -133,7 +158,7 @@
       <div class="header-top">
         <div style="display: flex; align-items: center; gap: 14px;">
           <a href="index.html" class="header-brand">
-            <span class="brand-symbol">I</span>
+            <img src="assets/logo.png" alt="InfineShop" class="brand-logo-img" />
             <span>INFINESHOP</span>
           </a>
         </div>
@@ -209,11 +234,19 @@
       
       <!-- Hero Banner -->
       <section class="hero-banner">
-        <span class="hero-tag">Yangi Kolleksiya 2026</span>
-        <h1 class="hero-title">Shahar Uslubidagi Mukammal Minimalizm</h1>
-        <p class="hero-subtitle">Yuqori sifatli organik paxta, qulay bichim va zamonaviy kundalik kiyimlar kolleksiyasi.</p>
-        <div>
-          <a href="#katalog" class="btn" style="background-color: #FFFFFF; color: #111111; font-weight: 600;">Katalogga o'tish ↓</a>
+        <div style="max-width: 580px; position: relative; z-index: 2;">
+          <div style="display: inline-flex; align-items: center; gap: 8px; margin-bottom: 12px;">
+            <img src="assets/logo.png" alt="InfineShop" style="width: 22px; height: 22px; object-fit: contain;" />
+            <span class="hero-tag" style="margin-bottom: 0;">Yangi Kolleksiya 2026</span>
+          </div>
+          <h1 class="hero-title">Shahar Uslubidagi Mukammal Minimalizm</h1>
+          <p class="hero-subtitle">Yuqori sifatli organik paxta, qulay bichim va zamonaviy kundalik kiyimlar kolleksiyasi.</p>
+          <div>
+            <a href="#katalog" class="btn" style="background-color: #FFFFFF; color: #111111; font-weight: 600;">Katalogga o'tish ↓</a>
+          </div>
+        </div>
+        <div class="hero-banner-badge">
+          <img src="assets/logo.png" alt="InfineShop Logo" style="width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(0 14px 28px rgba(0,0,0,0.5));" />
         </div>
       </section>
 
@@ -384,7 +417,7 @@
       <div class="footer-grid">
         <div>
           <div class="header-brand" style="margin-bottom: 14px;">
-            <span class="brand-symbol">I</span>
+            <img src="assets/logo.png" alt="InfineShop" class="brand-logo-img" />
             <span>INFINESHOP</span>
           </div>
           <p style="color: var(--text-secondary); font-size: 13.5px; line-height: 1.6; max-width: 280px;">
