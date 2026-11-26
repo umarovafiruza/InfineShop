@@ -1,247 +1,264 @@
 /**
- * Catalog & Home Page Logic — Nextgen Store
- * Filtrlash, qidiruv, saralash, tezkor xarid va sevimlilar filtri
+ * Catalog Page Interactive Logic — InfineShop Store
+ * Bosh sahifa katalogi, jonli qidiruv, kategoriyalar va saralash
  */
 
-import { getProducts, getProductById, addToCart, toggleWishlist, isWishlisted, getWishlist } from './storage.js';
-import { initCartDrawer } from './cart.js';
-import { initTheme } from './theme.js';
+import { getProducts, addToCart, toggleWishlist, isWishlisted, getWishlist } from './storage.js';
+import { initCommonUI, updateBadges } from './cart.js';
 
-let currentCategory = 'All';
-let currentSearchQuery = '';
+let activeCategory = 'All';
+let searchQuery = '';
 let currentSort = 'featured';
 
 document.addEventListener('DOMContentLoaded', () => {
-  // 0. Dark/Light mavzuni sozlash
-  initTheme();
+  // 1. Umumiy UI elementlarini (Savat Drawer, Checkout, Wishlist) ishga tushirish
+  initCommonUI();
 
-  // 1. Savat drawerini ishga tushirish
-  initCartDrawer();
+  // 2. URL parametrlarini o'qish (masalan: index.html?cat=Men yoki index.html?search=hoodie)
+  const urlParams = new URLSearchParams(window.location.search);
+  const catParam = urlParams.get('cat') || urlParams.get('category');
+  const searchParam = urlParams.get('search') || urlParams.get('q');
 
-  // 2. URL dan toifani olish (masalan: ?cat=Men yoki ?filter=wishlist)
-  const params = new URLSearchParams(window.location.search);
-  const catParam = params.get('cat');
-  const filterParam = params.get('filter');
-
-  if (filterParam === 'wishlist') {
-    currentCategory = 'Wishlist';
-  } else if (catParam) {
-    currentCategory = catParam;
+  if (catParam) {
+    activeCategory = catParam;
+  }
+  if (searchParam) {
+    searchQuery = searchParam;
+    const searchInput = document.getElementById('header-search-input');
+    if (searchInput) searchInput.value = searchParam;
   }
 
-  // 3. UI elementlarni sozlash
-  initCategoryChips();
-  initSearch();
-  initSorting();
-  initWishlistHeaderButton();
+  // 3. Hodisalar va filtrlarni ulash
+  initCategoryFilters();
+  initSearchInput();
+  initSortSelect();
+  initHeroActionButtons();
 
   // 4. Mahsulotlarni chizish
   renderCatalog();
 
-  // 5. Tashqaridan mahsulotlar yoki sevimlilar o'zgarganda qayta chizish
-  window.addEventListener('products:updated', renderCatalog);
+  // 5. Tashqi o'zgarishlarni tinglash (Admin paneldan yangi tovar qo'shilsa yoki o'chirilsa)
+  window.addEventListener('products:updated', () => {
+    renderCatalog();
+  });
+
   window.addEventListener('wishlist:updated', () => {
-    if (currentCategory === 'Wishlist') renderCatalog();
+    renderCatalog();
   });
 });
 
 /**
- * Headerdagi Wishlist tugmasi bosilganda sevimlilarni ko'rsatish
+ * Kategoriya filtri tugmalarini sozlash
  */
-function initWishlistHeaderButton() {
-  const wishBtn = document.getElementById('header-wishlist-btn');
-  if (!wishBtn) return;
+function initCategoryFilters() {
+  const allChips = document.querySelectorAll('[data-category]');
 
-  wishBtn.addEventListener('click', (e) => {
-    e.preventDefault();
-    if (currentCategory === 'Wishlist') {
-      currentCategory = 'All';
-    } else {
-      currentCategory = 'Wishlist';
-    }
+  function setCategory(cat) {
+    activeCategory = cat;
 
-    // Scroll to catalog section smoothly
-    const catalogEl = document.getElementById('katalog');
-    if (catalogEl) catalogEl.scrollIntoView({ behavior: 'smooth' });
+    // Barcha chipslarni faol holatini sinxronlash
+    allChips.forEach(chip => {
+      chip.classList.toggle('active', chip.dataset.category.toLowerCase() === cat.toLowerCase());
+    });
 
+    renderCatalog();
+  }
+
+  allChips.forEach(chip => {
+    chip.addEventListener('click', (e) => {
+      e.preventDefault();
+      setCategory(chip.dataset.category);
+    });
+  });
+
+  // Dastlabki faol kategoriya chipini belgilash
+  allChips.forEach(chip => {
+    chip.classList.toggle('active', chip.dataset.category.toLowerCase() === activeCategory.toLowerCase());
+  });
+
+  // Filtrlarni tozalash tugmasi
+  const resetBtn = document.getElementById('catalog-reset-filters');
+  const emptyResetBtn = document.getElementById('empty-state-reset-btn');
+
+  function resetAllFilters() {
+    activeCategory = 'All';
+    searchQuery = '';
+    currentSort = 'featured';
+
+    const searchInput = document.getElementById('header-search-input');
+    if (searchInput) searchInput.value = '';
+
+    const sortSelect = document.getElementById('catalog-sort-select');
+    if (sortSelect) sortSelect.value = 'featured';
+
+    allChips.forEach(chip => {
+      chip.classList.toggle('active', chip.dataset.category === 'All');
+    });
+
+    renderCatalog();
+  }
+
+  if (resetBtn) resetBtn.addEventListener('click', resetAllFilters);
+  if (emptyResetBtn) emptyResetBtn.addEventListener('click', resetAllFilters);
+}
+
+/**
+ * Jonli qidiruv maydoni
+ */
+function initSearchInput() {
+  const searchInput = document.getElementById('header-search-input');
+  if (!searchInput) return;
+
+  searchInput.addEventListener('input', (e) => {
+    searchQuery = e.target.value.trim();
     renderCatalog();
   });
 }
 
 /**
- * Kategoriya chiplari (All, Men, Women, Children, Brands)
+ * Saralash (Sort) tanlovi
  */
-function initCategoryChips() {
-  const chips = document.querySelectorAll('.header-chips .chip, .catalog-chips .chip');
+function initSortSelect() {
+  const sortSelect = document.getElementById('catalog-sort-select');
+  if (!sortSelect) return;
 
-  function updateActiveChip(cat) {
-    chips.forEach(chip => {
-      const chipCat = chip.getAttribute('data-cat') || (chip.href ? new URL(chip.href, window.location.origin).searchParams.get('cat') : null);
-      if (chipCat === cat || (cat === 'All' && chipCat === 'All')) {
-        chip.classList.add('active');
-      } else {
-        chip.classList.remove('active');
-      }
+  sortSelect.addEventListener('change', (e) => {
+    currentSort = e.target.value;
+    renderCatalog();
+  });
+}
+
+/**
+ * Hero banneridagi tezkor tugmalar
+ */
+function initHeroActionButtons() {
+  const menBtn = document.querySelector('[data-action="filter-men"]');
+  const womenBtn = document.querySelector('[data-action="filter-women"]');
+
+  if (menBtn) {
+    menBtn.addEventListener('click', () => {
+      const chip = document.querySelector('.catalog-tabs [data-category="Men"]');
+      if (chip) chip.click();
+      document.getElementById('catalog-section')?.scrollIntoView({ behavior: 'smooth' });
     });
   }
 
-  chips.forEach(chip => {
-    chip.addEventListener('click', (e) => {
-      e.preventDefault();
-      const cat = chip.getAttribute('data-cat') || new URL(chip.href, window.location.origin).searchParams.get('cat') || 'All';
-      currentCategory = cat;
-      updateActiveChip(cat);
-
-      // URL ni yangilash
-      const newUrl = cat === 'All' ? window.location.pathname : `?cat=${cat}`;
-      window.history.pushState({}, '', newUrl);
-
-      renderCatalog();
-    });
-  });
-
-  updateActiveChip(currentCategory);
-}
-
-/**
- * Qidiruv maydoni (Search)
- */
-function initSearch() {
-  const searchInputs = document.querySelectorAll('.search-input');
-  searchInputs.forEach(input => {
-    input.addEventListener('input', (e) => {
-      currentSearchQuery = e.target.value.trim().toLowerCase();
-      // Boshqa qidiruv inputlarini sinxronlash
-      searchInputs.forEach(other => {
-        if (other !== input) other.value = e.target.value;
-      });
-      renderCatalog();
-    });
-  });
-}
-
-/**
- * Saralash (Sorting)
- */
-function initSorting() {
-  const sortSelect = document.getElementById('sort-select');
-  if (sortSelect) {
-    sortSelect.addEventListener('change', (e) => {
-      currentSort = e.target.value;
-      renderCatalog();
+  if (womenBtn) {
+    womenBtn.addEventListener('click', () => {
+      const chip = document.querySelector('.catalog-tabs [data-category="Women"]');
+      if (chip) chip.click();
+      document.getElementById('catalog-section')?.scrollIntoView({ behavior: 'smooth' });
     });
   }
 }
 
 /**
- * Mahsulotlarni filtrlash, saralash va DOM ga chiqarish
+ * Katalog mahsulotlarini filtrlash, saralash va DOM ga chizish
  */
-export function renderCatalog() {
+function renderCatalog() {
   const grid = document.getElementById('catalog-products-grid');
-  const countEl = document.getElementById('catalog-items-count');
-  const titleEl = document.getElementById('catalog-active-category-title');
+  const countEl = document.getElementById('catalog-results-count');
+  const emptyStateEl = document.getElementById('catalog-empty-state');
+  const filterIndicatorEl = document.getElementById('active-filter-indicator');
+  const resetBtn = document.getElementById('catalog-reset-filters');
+
   if (!grid) return;
 
-  let products = getProducts();
+  const allProducts = getProducts();
+  const wishlist = getWishlist();
 
-  // 1. Toifa yoki Sevimlilar bo'yicha filtrlash
-  if (currentCategory === 'Wishlist') {
-    const wishListIds = getWishlist();
-    products = products.filter(p => wishListIds.includes(String(p.id)));
-  } else if (currentCategory && currentCategory !== 'All') {
-    products = products.filter(p => 
-      p.category.toLowerCase() === currentCategory.toLowerCase() ||
-      (p.subcategory && p.subcategory.toLowerCase().includes(currentCategory.toLowerCase()))
-    );
+  // 1. Filtrlash
+  let filtered = allProducts.filter(prod => {
+    // Kategoriya tekshiruvi
+    if (activeCategory === 'Wishlist') {
+      if (!wishlist.includes(String(prod.id))) return false;
+    } else if (activeCategory && activeCategory !== 'All') {
+      const catMatch = (prod.category || '').toLowerCase() === activeCategory.toLowerCase();
+      const subMatch = (prod.subcategory || '').toLowerCase().includes(activeCategory.toLowerCase());
+      if (!catMatch && !subMatch) return false;
+    }
+
+    // Qidiruv tekshiruvi
+    if (searchQuery) {
+      const q = searchQuery.toLowerCase();
+      const matchTitle = (prod.title || '').toLowerCase().includes(q);
+      const matchCat = (prod.category || '').toLowerCase().includes(q);
+      const matchSub = (prod.subcategory || '').toLowerCase().includes(q);
+      const matchBrand = (prod.brand || '').toLowerCase().includes(q);
+      const matchDesc = (prod.description || '').toLowerCase().includes(q);
+      if (!matchTitle && !matchCat && !matchSub && !matchBrand && !matchDesc) return false;
+    }
+
+    return true;
+  });
+
+  // 2. Saralash
+  filtered.sort((a, b) => {
+    switch (currentSort) {
+      case 'price-asc':
+        return a.price - b.price;
+      case 'price-desc':
+        return b.price - a.price;
+      case 'rating':
+        return (b.rating || 0) - (a.rating || 0);
+      case 'discount':
+        const discA = a.discountPercent || (a.oldPrice ? Math.round((1 - a.price / a.oldPrice) * 100) : 0);
+        const discB = b.discountPercent || (b.oldPrice ? Math.round((1 - b.price / b.oldPrice) * 100) : 0);
+        return discB - discA;
+      case 'featured':
+      default:
+        return (b.featured ? 1 : 0) - (a.featured ? 1 : 0);
+    }
+  });
+
+  // 3. Sanoq va indikatorlarni yangilash
+  if (countEl) countEl.textContent = filtered.length;
+
+  const hasActiveFilters = activeCategory !== 'All' || searchQuery !== '';
+  if (resetBtn) resetBtn.style.display = hasActiveFilters ? 'inline-block' : 'none';
+
+  if (filterIndicatorEl) {
+    if (activeCategory !== 'All' && searchQuery) {
+      filterIndicatorEl.textContent = `(${activeCategory} • "${searchQuery}")`;
+    } else if (activeCategory !== 'All') {
+      filterIndicatorEl.textContent = `(${activeCategory === 'Wishlist' ? 'Sevimlilar' : activeCategory})`;
+    } else if (searchQuery) {
+      filterIndicatorEl.textContent = `("${searchQuery}")`;
+    } else {
+      filterIndicatorEl.textContent = '';
+    }
   }
 
-  // 2. Qidiruv so'zi bo'yicha filtrlash
-  if (currentSearchQuery) {
-    products = products.filter(p => 
-      p.title.toLowerCase().includes(currentSearchQuery) ||
-      (p.description && p.description.toLowerCase().includes(currentSearchQuery)) ||
-      (p.category && p.category.toLowerCase().includes(currentSearchQuery)) ||
-      (p.subcategory && p.subcategory.toLowerCase().includes(currentSearchQuery))
-    );
-  }
-
-  // 3. Saralash
-  if (currentSort === 'price-low') {
-    products.sort((a, b) => a.price - b.price);
-  } else if (currentSort === 'price-high') {
-    products.sort((a, b) => b.price - a.price);
-  } else if (currentSort === 'rating') {
-    products.sort((a, b) => (b.rating || 0) - (a.rating || 0));
-  } else if (currentSort === 'newest') {
-    products.sort((a, b) => String(b.id).localeCompare(String(a.id)));
-  }
-
-  // Sarlavha va sonni yangilash
-  if (countEl) countEl.textContent = `${products.length} ta mahsulot`;
-  if (titleEl) {
-    const catMap = {
-      'All': 'Barcha Kolleksiya',
-      'Men': 'Erkaklar Kiyimlari',
-      'Women': 'Ayollar Kiyimlari',
-      'Children': 'Bolalar Kiyimlari',
-      'Brands': 'Brendlar & Aksessuarlar',
-      'Wishlist': '❤️ Sevimlilar Ro\'yxati'
-    };
-    titleEl.textContent = catMap[currentCategory] || currentCategory;
-  }
-
-  // Bo'sh holat (Empty State)
-  if (products.length === 0) {
-    const isWish = currentCategory === 'Wishlist';
-    grid.innerHTML = `
-      <div style="grid-column: 1 / -1; text-align: center; padding: 60px 20px; color: var(--text-secondary);">
-        <div style="font-size: 48px; margin-bottom: 12px; opacity: 0.4;">${isWish ? '🤍' : '🔍'}</div>
-        <h3 style="font-size: 18px; font-weight: 600; color: var(--text-primary); margin-bottom: 6px;">
-          ${isWish ? "Sevimlilar ro'yxatingiz bo'sh" : "Mos kiyimlar topilmadi"}
-        </h3>
-        <p style="font-size: 14px;">
-          ${isWish ? "O'zingizga yoqqan kiyimlarni yurakcha belgisini bosib saqlang." : "Boshqa qidiruv so'zini sinab ko'ring yoki toifani o'zgartiring."}
-        </p>
-      </div>
-    `;
+  // 4. Bo'sh holatni tekshirish
+  if (filtered.length === 0) {
+    grid.innerHTML = '';
+    if (emptyStateEl) emptyStateEl.style.display = 'block';
     return;
   }
 
-  // Kartochkalarni chizish
-  grid.innerHTML = products.map(prod => {
+  if (emptyStateEl) emptyStateEl.style.display = 'none';
+
+  // 5. Kartochkalarni chizish
+  grid.innerHTML = filtered.map(prod => {
     const isWished = isWishlisted(prod.id);
-    const mainImg = (prod.images && prod.images[0]) || '';
+    const mainImg = (prod.images && prod.images[0]) || 'https://images.unsplash.com/photo-1556905055-8f358a7a47b2?auto=format&fit=crop&w=600&q=80';
     const discount = prod.discountPercent || (prod.oldPrice ? Math.round((1 - prod.price / prod.oldPrice) * 100) : 0);
 
-    const swatchesHtml = (prod.colors || []).map(c => `
-      <span class="swatch-dot" style="background-color: ${c.hex};" title="${c.name}"></span>
-    `).join('');
-
     return `
-      <div class="product-card">
+      <div class="product-card" data-id="${prod.id}">
         <div class="product-card-img-wrapper">
           <a href="product.html?id=${prod.id}">
             <img src="${mainImg}" alt="${prod.title}" class="product-card-img" onerror="this.src='https://images.unsplash.com/photo-1556905055-8f358a7a47b2?auto=format&fit=crop&w=600&q=80'" />
           </a>
           ${discount > 0 ? `<span class="badge-sale product-card-badge">-${discount}%</span>` : ''}
-          <button type="button" class="product-card-wishlist ${isWished ? 'active' : ''}" data-id="${prod.id}" title="Sevimlilar">
+          <button type="button" class="product-card-wishlist ${isWished ? 'active' : ''}" data-wishlist-id="${prod.id}" title="Sevimlilar">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="${isWished ? '#EF4444' : 'none'}" stroke="currentColor" stroke-width="2">
               <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
             </svg>
           </button>
-          
-          <!-- Quick Add Button Overlay -->
-          <button type="button" class="product-card-quick-add" data-action="quick-add" data-id="${prod.id}">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
-            <span>Tezkor xarid</span>
-          </button>
         </div>
-
         <div class="product-card-info">
-          <div style="display: flex; align-items: center; justify-content: space-between;">
-            <span class="product-card-category">${prod.subcategory || prod.category}</span>
-            <div class="product-card-swatches">${swatchesHtml}</div>
-          </div>
+          <span class="product-card-category">${prod.subcategory || prod.category || 'Kiyim'}</span>
           <a href="product.html?id=${prod.id}" class="product-card-title">${prod.title}</a>
           <div class="product-card-rating">
             <span style="color: var(--accent-star);">★</span>
@@ -252,33 +269,58 @@ export function renderCatalog() {
             <span class="product-card-price">$${prod.price.toFixed(2)}</span>
             ${prod.oldPrice ? `<span class="product-card-old-price">$${prod.oldPrice.toFixed(2)}</span>` : ''}
           </div>
+          <div style="margin-top: 12px;">
+            <button type="button" class="btn btn-secondary" data-quick-add="${prod.id}" style="width: 100%; padding: 8px 12px; font-size: 13px;">
+              Savatga qo'shish +
+            </button>
+          </div>
         </div>
       </div>
     `;
   }).join('');
 
-  // Wishlist event listeners
-  grid.querySelectorAll('.product-card-wishlist').forEach(btn => {
+  // 6. Kartochkalar ichidagi interaktiv harakatlar
+  // Wishlist tugmasi
+  grid.querySelectorAll('[data-wishlist-id]').forEach(btn => {
     btn.addEventListener('click', (e) => {
       e.preventDefault();
-      const pId = btn.dataset.id;
+      e.stopPropagation();
+      const pId = btn.dataset.wishlistId;
       const isAdded = toggleWishlist(pId);
       btn.classList.toggle('active', isAdded);
       const svg = btn.querySelector('svg');
       if (svg) svg.setAttribute('fill', isAdded ? '#EF4444' : 'none');
+      updateBadges();
+      if (activeCategory === 'Wishlist') {
+        renderCatalog();
+      }
     });
   });
 
-  // Quick Add event listeners
-  grid.querySelectorAll('[data-action="quick-add"]').forEach(btn => {
+  // Tezkor savatga qo'shish tugmasi
+  grid.querySelectorAll('[data-quick-add]').forEach(btn => {
     btn.addEventListener('click', (e) => {
       e.preventDefault();
-      const pId = btn.dataset.id;
-      const prod = getProductById(pId);
-      if (prod) {
-        const defaultSize = (prod.sizes && prod.sizes.find(s => s.inStock)?.label) || 'M';
-        const defaultColor = (prod.colors && prod.colors[0]?.name) || 'Standard';
-        addToCart(prod, defaultSize, defaultColor, 1);
+      const pId = btn.dataset.quickAdd;
+      const product = allProducts.find(p => String(p.id) === String(pId));
+      if (product) {
+        // Birinchi mavjud o'lchamni olish
+        const defaultSize = (product.sizes && product.sizes.find(s => s.inStock)?.label) || 'M';
+        const defaultColor = (product.colors && product.colors[0]?.name) || '';
+        addToCart(product, defaultSize, defaultColor, 1);
+
+        const originalText = btn.innerHTML;
+        btn.innerHTML = 'Qo\'shildi';
+        btn.classList.add('btn-primary');
+        btn.classList.remove('btn-secondary');
+        btn.disabled = true;
+
+        setTimeout(() => {
+          btn.innerHTML = originalText;
+          btn.classList.add('btn-secondary');
+          btn.classList.remove('btn-primary');
+          btn.disabled = false;
+        }, 1400);
       }
     });
   });

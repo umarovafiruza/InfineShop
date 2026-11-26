@@ -3,178 +3,12 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>InfineShop — Zamonaviy Minimalist Kiyim Do'koni</title>
-  <link rel="icon" type="image/png" href="assets/logo.png?v=2">
-  <link rel="apple-touch-icon" href="assets/logo.png?v=2">
-  <script>
-    (function() {
-      const theme = localStorage.getItem('infineshop_theme') || localStorage.getItem('nextgen_theme') || 'light';
-      document.documentElement.setAttribute('data-theme', theme);
-    })();
-  </script>
+  <title>InfineShop — Minimalist Kiyim Do'koni</title>
+  <link rel="icon" type="image/jpeg" href="image for shop/photo_2026-11-25_22-32-41.jpg">
   <link rel="stylesheet" href="css/tokens.css">
   <link rel="stylesheet" href="css/base.css">
   <link rel="stylesheet" href="css/components.css">
   <link rel="stylesheet" href="css/pages.css">
-  <style>
-    /* Hero Banner Styles */
-    .hero-banner {
-      position: relative;
-      background: linear-gradient(135deg, #181818 0%, #242424 100%);
-      color: #FFFFFF;
-      border-radius: var(--radius-xl);
-      padding: 64px 48px;
-      margin-top: 24px;
-      margin-bottom: 48px;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      min-height: 340px;
-      overflow: hidden;
-    }
-
-    .hero-tag {
-      font-size: var(--font-size-xs);
-      font-weight: 700;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: #9CA3AF;
-      margin-bottom: 12px;
-    }
-
-    .hero-title {
-      font-size: 42px;
-      font-weight: 700;
-      line-height: 1.15;
-      letter-spacing: -0.03em;
-      max-width: 540px;
-      margin-bottom: 16px;
-    }
-
-    .hero-subtitle {
-      font-size: 16px;
-      color: #D1D5DB;
-      max-width: 480px;
-      margin-bottom: 28px;
-      line-height: 1.5;
-    }
-
-    .catalog-toolbar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-      margin-bottom: 24px;
-      flex-wrap: wrap;
-    }
-
-    .catalog-title-group {
-      display: flex;
-      align-items: baseline;
-      gap: 12px;
-    }
-
-    .catalog-active-title {
-      font-size: 24px;
-      font-weight: 700;
-      color: var(--text-primary);
-    }
-
-    .catalog-count {
-      font-size: 14px;
-      color: var(--text-secondary);
-    }
-
-    .sort-wrapper {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      font-size: 14px;
-      color: var(--text-secondary);
-    }
-
-    .sort-select {
-      padding: 8px 14px;
-      border-radius: var(--radius-pill);
-      border: 1px solid var(--border-default);
-      background-color: var(--bg-surface);
-      font-weight: 500;
-      cursor: pointer;
-    }
-
-    .sort-select:focus {
-      border-color: var(--text-primary);
-    }
-
-    .hero-banner-badge {
-      position: absolute;
-      right: 56px;
-      top: 50%;
-      transform: translateY(-50%);
-      width: 180px;
-      height: 180px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      pointer-events: none;
-      opacity: 0.95;
-      animation: floatBadge 6s ease-in-out infinite;
-    }
-
-    @keyframes floatBadge {
-      0%, 100% { transform: translateY(-50%) translateY(0px); }
-      50% { transform: translateY(-50%) translateY(-8px); }
-    }
-
-    @media (max-width: 768px) {
-      .hero-banner {
-        padding: 40px 24px;
-        min-height: 280px;
-      }
-      .hero-title {
-        font-size: 28px;
-      }
-      .hero-banner-badge {
-        display: none !important;
-      }
-    }
-
-    @media (max-width: 576px) {
-      .hero-banner {
-        padding: 32px 18px;
-        min-height: 240px;
-        margin-top: 16px;
-        margin-bottom: 32px;
-        border-radius: var(--radius-lg);
-      }
-      .hero-title {
-        font-size: 22px;
-        margin-bottom: 12px;
-      }
-      .hero-subtitle {
-        font-size: 13.5px;
-        margin-bottom: 20px;
-      }
-      .catalog-toolbar {
-        flex-direction: column;
-        align-items: stretch;
-        gap: 12px;
-      }
-      .catalog-title-group {
-        justify-content: space-between;
-      }
-      .catalog-active-title {
-        font-size: 20px;
-      }
-      .sort-wrapper {
-        justify-content: space-between;
-        width: 100%;
-      }
-      .sort-select {
-        flex: 1;
-      }
-    }
-  </style>
 </head>
 <body>
 
@@ -187,29 +21,24 @@
       <div class="header-top">
         <div style="display: flex; align-items: center; gap: 14px;">
           <a href="index.html" class="header-brand">
-            <img src="assets/logo.png?v=2" alt="InfineShop" class="brand-logo-img" />
-            <span>INFINESHOP</span>
+            <img src="image for shop/photo_2026-11-25_22-32-41.jpg" alt="InfineShop Logo" class="brand-logo-img" />
+            <span>InfineShop</span>
           </a>
         </div>
 
         <div class="header-actions">
           <a href="index.html" class="header-link" style="color: var(--text-primary); font-weight: 600;">Katalog</a>
-          <a href="admin.html" class="header-link">Admin Panel</a>
           
-          <!-- Theme Toggle Button -->
-          <button type="button" class="btn-icon" data-action="toggle-theme" title="Mavzuni almashtirish (Kun/Tun)">
-            <span class="theme-toggle-icon"></span>
-          </button>
+          <!-- Auth Container (Google Sign-In / User Profile) -->
+          <div id="auth-header-container"></div>
 
-          <!-- Wishlist Button with Badge -->
-          <div class="wishlist-btn-wrapper">
-            <a href="#" class="btn-icon" id="header-wishlist-btn" title="Sevimlilar">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
-              </svg>
-              <span class="wishlist-badge" style="display: none;">0</span>
-            </a>
-          </div>
+          <!-- Wishlist Button -->
+          <a href="#" class="btn-icon" id="header-wishlist-btn" title="Sevimlilar" style="position: relative;">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+            </svg>
+            <span class="wishlist-badge" style="display: none;">0</span>
+          </a>
 
           <!-- Cart Button -->
           <div class="cart-btn-wrapper">
@@ -232,7 +61,7 @@
             <span>Kategoriyalar</span>
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
           </button>
-          <a href="product.html?id=prod_001" class="header-link" style="font-weight: 500;">Tavsiya etilgan mahsulot</a>
+          <a href="#catalog-section" class="header-link" style="font-weight: 500;">Yangi Kolleksiya</a>
         </div>
 
         <!-- Pill Search Input -->
@@ -240,68 +69,163 @@
           <span class="search-icon">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
           </span>
-          <input type="text" class="search-input" placeholder="Kiyimlar, xudilar yoki rang bo'yicha qidiring..." />
+          <input type="text" id="header-search-input" class="search-input" placeholder="Kiyimlar, xudilar yoki rang bo'yicha qidiring..." />
         </div>
 
         <!-- Category Chips -->
         <div class="header-chips">
-          <button type="button" class="chip active" data-cat="All">Hammasi</button>
-          <button type="button" class="chip" data-cat="Men">Erkaklar</button>
-          <button type="button" class="chip" data-cat="Women">Ayollar</button>
-          <button type="button" class="chip" data-cat="Children">Bolalar</button>
-          <button type="button" class="chip" data-cat="Brands">Brendlar</button>
+          <a href="index.html?cat=All" class="chip active" data-category="All">Hammasi</a>
+          <a href="index.html?cat=Men" class="chip" data-category="Men">Erkaklar</a>
+          <a href="index.html?cat=Women" class="chip" data-category="Women">Ayollar</a>
+          <a href="index.html?cat=Children" class="chip" data-category="Children">Bolalar</a>
+          <a href="index.html?cat=Brands" class="chip" data-category="Brands">Brendlar</a>
         </div>
       </div>
     </div>
   </header>
 
   <!-- ========================================================================
-       2. Katalog Asosiy Qismi
+       2. Asosiy Qism (Main Content)
        ======================================================================== -->
   <main>
     <div class="container">
       
-      <!-- Hero Banner -->
-      <section class="hero-banner">
-        <div style="max-width: 580px; position: relative; z-index: 2;">
-          <div style="display: inline-flex; align-items: center; gap: 8px; margin-bottom: 12px;">
-            <img src="assets/logo.png?v=2" alt="InfineShop" style="width: 22px; height: 22px; object-fit: contain;" />
-            <span class="hero-tag" style="margin-bottom: 0;">Yangi Kolleksiya 2026</span>
+      <!-- 2a. Minimalist Hero Banner -->
+      <section class="catalog-hero">
+        <div class="hero-inner-grid">
+          <!-- Hero Left Content -->
+          <div class="hero-content">
+            <div class="hero-badge-pill">
+              <span>Yangi Mavsum 2026 • Bahor / Yoz Kolleksiyasi</span>
+            </div>
+            <h1 class="hero-title">Shahar Ritmi Uchun Mukammal Minimalizm</h1>
+            <p class="hero-subtitle">
+              Oddiylik, sifatli organik matolar va erkin bichim uyg'unligi. Har bir kiyim kundalik qulayligingiz va uslubingiz uchun maxsus yaratilgan.
+            </p>
+            <div class="hero-actions">
+              <a href="#catalog-section" class="btn btn-primary">Katalogni ko'rish</a>
+              <a href="product.html?id=prod_001" class="btn btn-outline">Top Xit: Loose Fit Hoodie →</a>
+            </div>
+
+            <!-- Hero Perks -->
+            <div class="hero-perks">
+              <div class="hero-perk-item">
+                <span class="hero-perk-number">01</span>
+                <div class="hero-perk-text">Tezkor yetkazish<br><strong style="color: #FFF;">1-3 kun ichida</strong></div>
+              </div>
+              <div class="hero-perk-item">
+                <span class="hero-perk-number">02</span>
+                <div class="hero-perk-text">100% Organik<br><strong style="color: #FFF;">Mustahkam paxta</strong></div>
+              </div>
+              <div class="hero-perk-item">
+                <span class="hero-perk-number">03</span>
+                <div class="hero-perk-text">14 kunlik kafolat<br><strong style="color: #FFF;">Oson almashtirish</strong></div>
+              </div>
+            </div>
           </div>
-          <h1 class="hero-title">Shahar Uslubidagi Mukammal Minimalizm</h1>
-          <p class="hero-subtitle">Yuqori sifatli organik paxta, qulay bichim va zamonaviy kundalik kiyimlar kolleksiyasi.</p>
-          <div>
-            <a href="#katalog" class="btn" style="background-color: #FFFFFF; color: #111111; font-weight: 600;">Katalogga o'tish ↓</a>
+
+          <!-- Hero Right: Brand Logo Showcase -->
+          <div class="hero-logo-showcase">
+            <div class="hero-logo-card">
+              <img src="image for shop/photo_2026-11-25_22-32-41.jpg" alt="InfineShop Brand Logo" class="hero-logo-img" />
+              <div class="hero-logo-glow"></div>
+            </div>
+            <div class="hero-logo-caption">
+              <span class="hero-logo-brand-name">InfineShop</span>
+              <span class="hero-logo-brand-sub">Original Collection • 2026</span>
+            </div>
           </div>
-        </div>
-        <div class="hero-banner-badge">
-          <img src="assets/logo.png?v=2" alt="InfineShop Logo" style="width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(0 14px 28px rgba(0,0,0,0.5));" />
         </div>
       </section>
 
-      <!-- Catalog Section -->
-      <section id="katalog" style="padding-bottom: 60px;">
+      <!-- 2b. Katalog Bo'limi (Catalog Section) -->
+      <section id="catalog-section" style="scroll-margin-top: 100px; padding-bottom: 60px;">
+        
+        <!-- Bo'lim Sarlavhasi -->
+        <div style="display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 24px; flex-wrap: wrap; gap: 12px;">
+          <div>
+            <h2 class="section-title" style="margin-bottom: 6px;">Barcha Kiyimlar</h2>
+            <p style="color: var(--text-secondary); font-size: 14px;">Zamonaviy bichim va kundalik erkin uslubdagi premium kiyimlar</p>
+          </div>
+          <div id="catalog-active-filter-desc" style="font-size: 13px; font-weight: 500; color: var(--text-secondary);">
+            Barcha to'plam
+          </div>
+        </div>
+
+        <!-- Filtrlar va Saralash Paneli (Toolbar) -->
         <div class="catalog-toolbar">
-          <div class="catalog-title-group">
-            <h2 class="catalog-active-title" id="catalog-active-category-title">Barcha Kolleksiya</h2>
-            <span class="catalog-count" id="catalog-items-count">8 ta mahsulot</span>
+          <!-- Kategoriya Tugmalari (Tabs) -->
+          <div class="catalog-tabs">
+            <button type="button" class="chip catalog-tab-btn active" data-category="All">Barchasi</button>
+            <button type="button" class="chip catalog-tab-btn" data-category="Men">Erkaklar</button>
+            <button type="button" class="chip catalog-tab-btn" data-category="Women">Ayollar</button>
+            <button type="button" class="chip catalog-tab-btn" data-category="Children">Bolalar</button>
+            <button type="button" class="chip catalog-tab-btn" data-category="Brands">Brend to'plamlar</button>
           </div>
 
-          <div class="sort-wrapper">
-            <span>Saralash:</span>
-            <select id="sort-select" class="sort-select">
-              <option value="featured">Tanlanganlar</option>
-              <option value="price-low">Narx: Arzondan qimmatga</option>
-              <option value="price-high">Narx: Qimmatdan arzonga</option>
-              <option value="rating">Eng yuqori baholangan</option>
-              <option value="newest">Yangi qo'shilganlar</option>
+          <!-- Saralash Dropdown -->
+          <div class="catalog-sort-group">
+            <label for="catalog-sort-select" class="catalog-sort-label">Saralash:</label>
+            <select id="catalog-sort-select" class="catalog-sort-select">
+              <option value="default">Tavsiya etilgan</option>
+              <option value="price-asc">Narx: Arzondan qimmatga</option>
+              <option value="price-desc">Narx: Qimmatdan arzonga</option>
+              <option value="rating-desc">Eng yuqori baholangan</option>
+              <option value="discount-desc">Katta chegirmalar</option>
             </select>
           </div>
         </div>
 
-        <!-- Products 4-column Grid -->
+        <!-- Natijalar Metasi va Tozalash Tugmasi -->
+        <div class="catalog-meta">
+          <span id="catalog-count-badge" style="font-weight: 500; color: var(--text-primary);">Yuklanmoqda...</span>
+          <span id="catalog-clear-filters" class="catalog-clear-btn" style="display: none;">Filtrlarni tozalash ✕</span>
+        </div>
+
+        <!-- Mahsulotlar Setkasi (Products Grid) -->
         <div class="products-grid-4" id="catalog-products-grid">
-          <!-- Dynamically populated by catalog.js -->
+          <!-- js/index.js tomonidan dinamik chiziladi -->
+        </div>
+
+        <!-- Bo'sh Holat (Empty State) -->
+        <div id="catalog-empty-state" class="catalog-empty-state" style="display: none;">
+          <h3 class="catalog-empty-title">Hech qanday mahsulot topilmadi</h3>
+          <p class="catalog-empty-desc">
+            Qidiruv so'zini yoki tanlangan kategoriyani o'zgartirib ko'ring. Barcha mahsulotlarni ko'rish uchun filtrlarni tozalang.
+          </p>
+          <button type="button" class="btn btn-primary" onclick="document.getElementById('catalog-clear-filters').click();">
+            Barcha mahsulotlarni ko'rsatish
+          </button>
+        </div>
+
+      </section>
+
+      <!-- 2c. Brand Value Propositions (Do'kon afzalliklari) -->
+      <section class="value-props-section">
+        <div class="value-props-grid">
+          <div class="value-prop-card">
+            <span class="value-prop-index">01</span>
+            <h3 class="value-prop-title">Premium Organik Matolar</h3>
+            <p class="value-prop-desc">
+              Har bir kiyim 100% yuqori sifatli taralgan paxtadan tayyorlanadi. Bir necha yuvishdan keyin ham o'z shakli va rangini yo'qotmaydi.
+            </p>
+          </div>
+
+          <div class="value-prop-card">
+            <span class="value-prop-index">02</span>
+            <h3 class="value-prop-title">Tezkor Yetkazish</h3>
+            <p class="value-prop-desc">
+              Toshkent shahri bo'ylab 24 soat ichida kuryer orqali, viloyatlarga esa 2-3 ish kunida xavfsiz qadoqda yetkazib beramiz.
+            </p>
+          </div>
+
+          <div class="value-prop-card">
+            <span class="value-prop-index">03</span>
+            <h3 class="value-prop-title">14 Kun Bepul Qaytarish</h3>
+            <p class="value-prop-desc">
+              O'lcham to'g'ri kelmasa, 14 kun ichida kiyimni boshqa o'lchamga bepul va qulay almashtirib beramiz.
+            </p>
+          </div>
         </div>
       </section>
 
@@ -322,34 +246,10 @@
       </div>
 
       <div class="cart-drawer-items" id="cart-drawer-items">
-        <!-- Rendered by cart.js -->
+        <!-- js/cart.js tomonidan chiziladi -->
       </div>
 
       <div class="cart-drawer-footer">
-        <!-- Free Shipping Tracker -->
-        <div class="cart-shipping-tracker">
-          <div class="shipping-tracker-label" id="shipping-tracker-text">
-            <span>Bepul yetkazishgacha yana $75.00 qoldi</span>
-            <span>0%</span>
-          </div>
-          <div class="shipping-progress-track">
-            <div class="shipping-progress-bar" id="shipping-tracker-bar" style="width: 0%;"></div>
-          </div>
-        </div>
-
-        <!-- Promo Code Box -->
-        <div style="display: flex; gap: 8px; margin-bottom: 14px;">
-          <input type="text" id="cart-promo-input" placeholder="Promokod (INFINESHOP)" style="flex: 1; padding: 8px 14px; border: 1px solid var(--border-default); border-radius: var(--radius-pill); font-size: 13px; text-transform: uppercase;" />
-          <button type="button" id="cart-promo-btn" class="btn btn-secondary" style="padding: 8px 16px; font-size: 13px;">Qo'llash</button>
-        </div>
-        <div id="cart-promo-msg" style="font-size: 11.5px; margin-top: -8px; margin-bottom: 12px; display: none;"></div>
-
-        <!-- Discount row (hidden by default) -->
-        <div class="cart-summary-row" id="cart-promo-row" style="display: none; margin-bottom: 8px; color: var(--status-success);">
-          <span style="font-size: 13.5px; font-weight: 500;">Chegirma (INFINESHOP):</span>
-          <span id="cart-discount-value" style="font-weight: 700;">-$0.00</span>
-        </div>
-
         <div class="cart-summary-row">
           <span class="cart-total-label">Oraliq summa:</span>
           <span class="cart-total-value" id="cart-total-value">$0.00</span>
@@ -362,92 +262,175 @@
   </div>
 
   <!-- ========================================================================
-       Checkout Modal (Buyurtma berish modali)
+       4. Modal: Checkout (Buyurtma berish)
        ======================================================================== -->
   <div class="modal-overlay" id="checkout-modal">
-    <div class="modal-card" style="max-width: 500px;">
+    <div class="modal-card checkout-modal-card">
       <div class="modal-header">
         <h3 class="modal-title">Buyurtmani rasmiylashtirish</h3>
-        <button type="button" class="btn-icon" id="close-checkout-modal" title="Yopish">✕</button>
+        <button type="button" class="btn-icon" data-action="close-checkout" title="Yopish">✕</button>
       </div>
-
-      <!-- Form View -->
-      <div class="modal-body" id="checkout-form-container">
-        <div class="checkout-summary">
-          <div class="checkout-summary-row">
-            <span>Mahsulotlar:</span>
-            <span id="checkout-summary-count">0 ta</span>
-          </div>
-          <div class="checkout-summary-row">
-            <span>Yetkazib berish:</span>
-            <span style="color: var(--status-success); font-weight: 600;">Bepul (Toshkent bo'ylab)</span>
-          </div>
-          <div class="checkout-summary-row total">
-            <span>Jami to'lov:</span>
-            <span id="checkout-summary-total" style="font-size: 18px;">$0.00</span>
-          </div>
-        </div>
-
-        <form id="checkout-form">
-          <div class="form-group">
-            <label class="form-label" for="order-name">Ism va familiyangiz *</label>
-            <input type="text" id="order-name" class="form-input" placeholder="Masalan: Ali Valiyev" required />
-          </div>
-
-          <div class="form-group">
-            <label class="form-label" for="order-phone">Telefon raqamingiz *</label>
-            <input type="tel" id="order-phone" class="form-input" placeholder="+998 90 123 45 67" required />
-          </div>
-
-          <div class="form-group">
-            <label class="form-label" for="order-address">Yetkazib berish manzili *</label>
-            <textarea id="order-address" class="form-textarea" rows="2" placeholder="Shahar, tuman, ko'cha, uy raqami" required></textarea>
-          </div>
-
-          <div class="form-group">
-            <label class="form-label" for="order-note">Kuryer uchun izoh (ixtiyoriy)</label>
-            <input type="text" id="order-note" class="form-input" placeholder="Masalan: 2-podyezd, domofon kodi 45" />
-          </div>
-
-          <button type="submit" class="btn btn-primary" style="width: 100%; height: 50px; font-size: 16px; margin-top: 10px;">
-            Buyurtmani tasdiqlash
-          </button>
-        </form>
-      </div>
-
-      <!-- Success View -->
-      <div class="modal-body" id="checkout-success-container" style="display: none;">
-        <div class="checkout-success-view">
-          <div class="checkout-success-icon">✓</div>
-          <h3 style="font-size: 20px; font-weight: 700; margin-bottom: 8px;">Buyurtmangiz qabul qilindi!</h3>
-          <p style="color: var(--text-secondary); font-size: 14px; margin-bottom: 16px;">
-            Tez orada operatorimiz siz bilan bog'lanib, buyurtma tafsilotlarini tasdiqlaydi.
-          </p>
-          <div style="margin-bottom: 24px;">
-            <div style="font-size: 12px; color: var(--text-muted); text-transform: uppercase;">Buyurtma raqami:</div>
-            <div class="order-id-badge" id="success-order-id">ORD-0000</div>
-            <div style="font-size: 13px; color: var(--text-secondary); margin-top: 8px;">
-              Jami summa: <strong id="success-order-amount" style="color: var(--text-primary);">$0.00</strong>
+      <div class="checkout-modal-body">
+        <!-- Form View -->
+        <div id="checkout-form-view">
+          <!-- Mini Order Summary -->
+          <div class="checkout-summary-box">
+            <div class="checkout-summary-title">
+              <span>Savatingiz</span>
+              <span id="checkout-summary-count" style="color: var(--text-secondary); font-size: 13px;">0 ta mahsulot</span>
+            </div>
+            <div class="checkout-items-preview" id="checkout-summary-items">
+              <!-- Rendered dynamically -->
+            </div>
+            <div class="checkout-total-row">
+              <span>Jami to'lov:</span>
+              <span id="checkout-summary-total" style="color: var(--text-primary);">$0.00</span>
             </div>
           </div>
-          <button type="button" class="btn btn-primary" id="continue-shopping-btn" style="width: 100%; height: 48px;">
-            Xaridni davom ettirish
-          </button>
+
+          <!-- Checkout Form -->
+          <form id="checkout-form">
+            <div class="form-grid-2">
+              <div class="form-group">
+                <label class="form-label" for="checkout-name">Ismingiz va familiyangiz *</label>
+                <input type="text" id="checkout-name" class="form-input" placeholder="Ali Valiyev" required />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="checkout-phone">Telefon raqamingiz *</label>
+                <input type="tel" id="checkout-phone" class="form-input" placeholder="+998 90 123 45 67" required />
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="checkout-address">Yetkazib berish manzili *</label>
+              <textarea id="checkout-address" class="form-textarea" placeholder="Shahar, tuman, ko'cha, uy va xonadon raqami" rows="2" required></textarea>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="checkout-note">Kuryerga eslatma (ixtiyoriy)</label>
+              <input type="text" id="checkout-note" class="form-input" placeholder="Eshik kodi, qavat yoki mo'ljal" />
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">To'lov usuli</label>
+              <div class="payment-options-grid">
+                <label class="payment-option-label active">
+                  <input type="radio" name="paymentMethod" value="COD (Yetkazilganda naqd/karta)" checked />
+                  <span>Yetkazilganda</span>
+                  <span style="font-size: 10px; color: var(--text-secondary);">Naqd yoki karta</span>
+                </label>
+                <label class="payment-option-label">
+                  <input type="radio" name="paymentMethod" value="Click" />
+                  <span>Click</span>
+                  <span style="font-size: 10px; color: var(--text-secondary);">Ilova orqali</span>
+                </label>
+                <label class="payment-option-label">
+                  <input type="radio" name="paymentMethod" value="Payme" />
+                  <span>Payme</span>
+                  <span style="font-size: 10px; color: var(--text-secondary);">Ilova orqali</span>
+                </label>
+              </div>
+            </div>
+
+            <div style="margin-top: 24px; display: flex; gap: 12px;">
+              <button type="button" class="btn btn-secondary" data-action="close-checkout" style="flex: 1;">
+                Bekor qilish
+              </button>
+              <button type="submit" class="btn btn-primary" style="flex: 2;">
+                Buyurtmani tasdiqlash
+              </button>
+            </div>
+          </form>
+        </div>
+
+        <!-- Success View -->
+        <div id="checkout-success-view" style="display: none;">
+          <div class="order-success-box">
+            <div class="order-success-icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="20 6 9 17 4 12"></polyline>
+              </svg>
+            </div>
+            <h3 class="order-success-title">Buyurtmangiz qabul qilindi!</h3>
+            <div class="order-id-badge">Buyurtma raqami: <span id="success-order-id">ORD-0000</span></div>
+            <p class="order-success-text">
+              Hurmatli <strong id="success-customer-name">Mijoz</strong>, buyurtmangiz muvaffaqiyatli rasmiylashtirildi. 
+              Jami to'lov: <strong id="success-order-total">$0.00</strong>. 
+              Tez orada operatorimiz siz bilan bog'lanib, yetkazib berish vaqtini aniqlashtiradi.
+            </p>
+            <div style="display: flex; gap: 12px; justify-content: center; flex-wrap: wrap;">
+              <button type="button" class="btn btn-secondary" data-action="close-checkout">
+                Oynani yopish
+              </button>
+              <a href="https://t.me/InfineShop_bot" target="_blank" class="btn btn-secondary">
+                Telegram Bot (@InfineShop_bot)
+              </a>
+              <a href="index.html" class="btn btn-primary">
+                Katalogga qaytish
+              </a>
+            </div>
+          </div>
         </div>
       </div>
     </div>
   </div>
 
   <!-- ========================================================================
-       4. Footer
+       5. Modal: Wishlist (Sevimlilar)
+       ======================================================================== -->
+  <div class="modal-overlay" id="wishlist-modal">
+    <div class="modal-card wishlist-modal-card">
+      <div class="modal-header">
+        <h3 class="modal-title">
+          <span>Sevimlilar</span>
+          <span id="wishlist-modal-count" style="color: var(--text-secondary); font-size: 16px;">(0)</span>
+        </h3>
+        <button type="button" class="btn-icon" data-action="close-wishlist" title="Yopish">✕</button>
+      </div>
+      <div class="wishlist-modal-body" id="wishlist-modal-items">
+        <!-- js/cart.js tomonidan chiziladi -->
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       5b. Modal: Auth / Google Sign-In
+       ======================================================================== -->
+  <div class="modal-overlay" id="auth-modal">
+    <div class="modal-card auth-modal-card">
+      <div class="modal-header">
+        <h3 class="modal-title">InfineShop</h3>
+        <button type="button" class="btn-icon" data-action="close-auth-modal" title="Yopish">✕</button>
+      </div>
+      <div class="modal-body" style="padding: 24px 20px;">
+        <div class="auth-modal-header">
+          <h4 class="auth-modal-title">Hisobga kirish</h4>
+          <p class="auth-modal-desc">
+            Xaridlaringizni tez va xavfsiz rasmiylashtirish uchun Google hisobingiz orqali kiring.
+          </p>
+        </div>
+
+        <div class="auth-google-wrapper">
+          <div id="google-signin-btn-container"></div>
+        </div>
+
+        <div style="font-size: 11.5px; color: var(--text-muted); line-height: 1.5; border-top: 1px solid var(--border-default); padding-top: 16px;">
+          Tizimga kirish orqali siz xizmat ko'rsatish qoidalari va maxfiylik siyosatiga rozilik bildirasiz.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       6. Footer
        ======================================================================== -->
   <footer class="site-footer">
     <div class="container">
       <div class="footer-grid">
         <div>
           <div class="header-brand" style="margin-bottom: 14px;">
-            <img src="assets/logo.png?v=2" alt="InfineShop" class="brand-logo-img" />
-            <span>INFINESHOP</span>
+            <img src="image for shop/photo_2026-11-25_22-32-41.jpg" alt="InfineShop Logo" class="brand-logo-img" />
+            <span>InfineShop</span>
           </div>
           <p style="color: var(--text-secondary); font-size: 13.5px; line-height: 1.6; max-width: 280px;">
             Zamonaviy shahar hayoti uchun qulay, bardoshli va minimalist kiyimlar kolleksiyasi.
@@ -467,10 +450,10 @@
         <div>
           <h4 class="footer-col-title">Yordam</h4>
           <div class="footer-links">
+            <a href="https://t.me/InfineShop_bot" target="_blank">Telegram Bot (@InfineShop_bot)</a>
             <a href="#">Yetkazib berish</a>
             <a href="#">Qaytarish va almashtirish</a>
             <a href="#">O'lchamlar bo'yicha qo'llanma</a>
-            <a href="#">Bog'lanish</a>
           </div>
         </div>
 
@@ -480,7 +463,7 @@
             <a href="#">Biz haqimizda</a>
             <a href="#">Karyera</a>
             <a href="#">Maxfiylik siyosati</a>
-            <a href="admin.html">Admin panel</a>
+            <a href="#">Hamkorlik</a>
           </div>
         </div>
 
@@ -507,6 +490,7 @@
     </div>
   </footer>
 
-  <script type="module" src="js/catalog.js"></script>
+  <!-- Scripts -->
+  <script type="module" src="js/index.js"></script>
 </body>
 </html>

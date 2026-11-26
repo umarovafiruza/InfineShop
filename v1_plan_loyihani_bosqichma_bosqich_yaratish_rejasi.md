@@ -1,24 +1,24 @@
-# V1 & V2 Plan — Nextgen Kiyim Do'koni Yaratish Rejasi [YAKUNLANGAN]
+# V1 Plan — InfineShop Kiyim Do'koni Yaratish Rejasi
 
-Ushbu reja loyihani noldan ishlaydigan **1-versiya (V1 / MVP)** hamda **2-versiya (V2)** ilg'or xususiyatlari holatiga to'liq yetkazildi. Barcha bosqichlar va talablar muvaffaqiyatli bajarildi.
+Ushbu reja loyihani noldan ishlaydigan **1-versiya (V1 / MVP)** holatiga olib chiqish uchun aniq va mantiqiy bosqichlarga ajratilgan. Har bir bosqich yakunida ko'zga ko'rinadigan, tekshirib bo'ladigan natija (deliverable) olinadi.
 
 ---
 
 ## V1 Chegaralari (Scope)
-* **V1 ga kirdi:** To'liq dizayn tizimi, katalog va filtrlar, referens asosidagi mukammal mahsulot sahifasi, yon savat (Cart Drawer), buyurtma berish formasi va `localStorage` da ishlaydigan mukammal Admin panel.
-* **V2 dan amalga oshirildi:** Real vaqtda Telegram Bot buyurtma bildirishnomalari integratsiyasi, to'liq Dark Mode / Light Mode almashtirgichi va mavzu xotirasi.
+* **V1 ga kiradi:** To'liq dizayn tizimi, katalog va filtrlar, referens asosidagi mukammal mahsulot sahifasi, yon savat (Cart Drawer), buyurtma berish formasi va `localStorage` da ishlaydigan oddiy Admin panel.
+* **V1 ga kirmaydi (V2 ga qoldiriladi):** Real backend server, parol bilan ro'yxatdan o'tish (Auth), Click/Payme onlayn to'lov integratsiyasi, ko'p tillilik.
 
 ---
 
 ## Bosqich 0: Loyiha Poydevori va Dizayn Tizimi
 **Maqsad:** Kod yozishni tartibli boshlash va barcha sahifalar uchun umumiy uslub yaratish.
-* [x] Loyiha papkalarini (`css/`, `js/`) yaratish.
+* [x] Loyiha papkalarini (`css/`, `js/`, `assets/`) yaratish.
 * [x] `tokens.css` faylida `design_context.md` dagi barcha ranglar, shriftlar va radiuslarni o'zgaruvchi sifatida kiritish.
 * [x] `base.css` (reset, konteyner, tipografika) va qayta ishlatiladigan tugma/chip stillarini yozish.
 * [x] `data.js` faylida kamida 8–10 ta sifatli kiyim ma'lumotlarini (rasmlar, o'lchamlar, narxlar, chegirmalar bilan) tayyorlash.
 * [x] `storage.js` faylida `localStorage` ga yozish va o'qish yordamchi funksiyalarini tuzish.
 
-**Natija:** Har qanday sahifani tez yig'ishga tayyor baza va ma'lumotlar ombori to'liq ishga tushirildi.
+**Natija:** Har qanday sahifani tez yig'ishga tayyor baza va ma'lumotlar ombori.
 
 ---
 
@@ -31,7 +31,7 @@ Ushbu reja loyihani noldan ishlaydigan **1-versiya (V1 / MVP)** hamda **2-versiy
 * [x] **Rating & Reviews:** O'rtacha baho, progress barlar va sharhlar karuselini (oldinga/orqaga o'tkazish) ishlashini sozlash.
 * [x] **You might also like:** 4 ustunli o'xshash mahsulotlar kartochkalari (bosilganda o'sha mahsulot sahifasiga o'tadi).
 
-**Natija:** Referens bilan bir xil darajadagi, to'liq interaktiv `product.html` sahifasi ishga tushirildi.
+**Natija:** Referens bilan bir xil darajadagi, to'liq interaktiv `product.html` sahifasi.
 
 ---
 
@@ -54,7 +54,7 @@ Ushbu reja loyihani noldan ishlaydigan **1-versiya (V1 / MVP)** hamda **2-versiy
 * [x] **Slide-over Cart Drawer:** Savat tugmasini bosganda o'ng tomondan silliq ochiladigan oyna.
 * [x] **Savat mantiqi:** Tanlangan o'lcham bilan savatga qo'shish, sonini oshirish/kamaytirish (`+` / `-`), o'chirish va jami summani avtomatik hisoblash.
 * [x] Header'dagi savat ikonkasida mahsulotlar soni (badge) jonli yangilanishi.
-* [x] **Sevimlilar (Wishlist):** Yurakcha tugmasini bosganda mahsulotni saqlab qo'yish va header orqali saralash.
+* [x] **Sevimlilar (Wishlist):** Yurakcha tugmasini bosganda mahsulotni saqlab qo'yish.
 * [x] **Checkout Modali / Sahifasi:** Ism, telefon raqami va manzilni tekshiruv (validation) bilan qabul qilish, buyurtmani `localStorage` ga saqlash va savatni tozalash.
 
 **Natija:** Xaridor kiyim tanlab, savatga solib, buyurtma bera oladigan to'liq e-commerce sikli.
@@ -63,7 +63,7 @@ Ushbu reja loyihani noldan ishlaydigan **1-versiya (V1 / MVP)** hamda **2-versiy
 
 ## Bosqich 4: Minimalist Admin Panel (`admin.html`)
 **Maqsad:** Do'kon egasi kiyimlar va buyurtmalarni kodga tegmasdan boshqara olishi.
-* [x] **Statistika kartochkalari:** Jami mahsulotlar, yangi buyurtmalar soni, umumiy tushum, faol mahsulotlar soni.
+* [x] **Statistika kartochkalari:** Jami mahsulotlar, yangi buyurtmalar soni, umumiy tushum.
 * [x] **Mahsulotlar jadvali va Formasi:**
   * Yangi kiyim qo'shish (nomi, kategoriya, narx, rasm havolasi, o'lchamlar).
   * Mavjud kiyimni tahrirlash yoki o'chirish (o'zgarishlar darhol `index.html` da aks etadi).
@@ -76,13 +76,14 @@ Ushbu reja loyihani noldan ishlaydigan **1-versiya (V1 / MVP)** hamda **2-versiy
 ## Bosqich 5: Responsivlik, Sifat Nazorati (QA) va Yakuniy Sayqal
 **Maqsad:** Saytni barcha ekranlarda va brauzerlarda benuqson holatga keltirish.
 * [x] **Mobil moslashuv tekshiruvi:** 375px (telefon), 768px (planshet) va 1440px (kompyuter) ekranlarda barcha elementlarni tekshirish.
-* [x] **Mikro-animatsiyalar:** Hover effektlari, tugma bosilish hissi, savatga qo'shilganda yengil bildirishnoma (Toast notification), promo-kod (`NEXTGEN` -10%), bepul yetkazish progress bari.
+* [x] **Mikro-animatsiyalar:** Hover effektlari, tugma bosilish hissi, savatga qo'shilganda yengil bildirishnoma (Toast notification).
 * [x] **Xatoliklarni tekshirish:** Bo'sh savat holati (Empty State), qidiruvda hech narsa topilmagan holat, rasm yuklanmay qolganda zaxira holat.
-* [x] Kodni tozalash, ortiqcha izohlarni olib tashlash va loyihani Git repository'ga joylash (`git init`, initial commit).
+* [x] Kodni tozalash, ortiqcha izohlarni olib tashlash va loyihani GitHub'ga joylash.
 
 ---
 
-## Keyingi Versiya (V2) Rejalari — Bajarildi!
-* [x] 1. Buyurtmalarni real vaqtda **Telegram Bot** ga yuborishni ulash (Admin panel sozlamalari, test xabari, avtomatik xarid xabarnomasi).
-* [x] 2. **Dark Mode / Light Mode** almashtirgichini qo'shish (Tokens, dark styling, theme persistency).
-* [ ] 3. Kelgusida xohishga ko'ra haqiqiy Backend (Node.js / Supabase / Firebase) ga ulash.
+## Keyingi Versiya (V2) Uchun Rejalar
+V1 muvaffaqiyatli yakunlangach, loyihani keyingi bosqichga olib chiqish uchun:
+1. Buyurtmalarni real vaqtda **Telegram Bot** ga yuborishni ulash.
+2. **Dark Mode / Light Mode** almashtirgichini qo'shish.
+3. Haqiqiy Backend (Node.js / Supabase / Firebase) ga o'tkazish.

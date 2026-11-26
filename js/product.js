@@ -1,12 +1,11 @@
 /**
- * Product Details Page (PDP) Interactive Logic — Nextgen Store
+ * Product Details Page (PDP) Interactive Logic — InfineShop Store
  * Galereya, o'lcham/rang tanlash, jonli taymer, akkordeonlar, sharhlar karuseli
  */
 
 import { getProducts, getProductById, addToCart, toggleWishlist, isWishlisted } from './storage.js';
 import { INITIAL_REVIEWS } from './data.js';
-import { initCartDrawer } from './cart.js';
-import { initTheme } from './theme.js';
+import { initCommonUI } from './cart.js';
 
 let currentProduct = null;
 let currentImageIndex = 0;
@@ -15,11 +14,8 @@ let selectedColor = null;
 let currentReviewIndex = 0;
 
 document.addEventListener('DOMContentLoaded', () => {
-  // 0. Dark/Light mavzuni sozlash
-  initTheme();
-
-  // 1. Savat Drawer tizimini ishga tushirish
-  initCartDrawer();
+  // 1. Umumiy UI tizimlarini ishga tushirish (Savat, Checkout, Wishlist, Header)
+  initCommonUI();
 
   // 2. URL dan mahsulot ID sini olish (standart: prod_001)
   const params = new URLSearchParams(window.location.search);
@@ -32,7 +28,7 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   // 3. Sahifa sarlavhasini yangilash
-  document.title = `${currentProduct.title} — InfineShop Store`;
+  document.title = `${currentProduct.title} — InfineShop Minimalist Store`;
 
   // 4. Mahsulot ma'lumotlarini sahifaga joylash
   renderProductDetails(currentProduct);

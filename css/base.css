@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Base Styles & Reset — Nextgen Minimalist Store
+   Base Styles & Reset — InfineShop Minimalist Store
    ========================================================================== */
 
 *, *::before, *::after {
@@ -26,6 +26,7 @@ body {
   min-height: 100vh;
   display: flex;
   flex-direction: column;
+  overflow-x: clip;
 }
 
 main {
@@ -254,11 +255,20 @@ ul, ol {
 }
 
 /* Responsive tweaks */
+@media (max-width: 1024px) {
+  :root {
+    --container-padding: 20px;
+    --section-gap: 56px;
+    --font-size-display: 34px;
+    --font-size-h1: 26px;
+  }
+}
+
 @media (max-width: 768px) {
   :root {
     --container-padding: 16px;
     --section-gap: 48px;
-    --font-size-display: 30px;
+    --font-size-display: 28px;
     --font-size-h1: 24px;
     --font-size-rating: 52px;
   }
@@ -279,9 +289,8 @@ ul, ol {
   :root {
     --container-padding: 14px;
     --section-gap: 36px;
-    --font-size-display: 26px;
+    --font-size-display: 24px;
     --font-size-h1: 22px;
-    --font-size-rating: 44px;
-    --font-size-body: 13.5px;
+    --font-size-h2: 20px;
   }
 }

@@ -1,16 +1,15 @@
 /**
- * LocalStorage Service & Data Access Layer — Nextgen Store
+ * LocalStorage Service & Data Access Layer — InfineShop Store
  * Foydalanuvchi va Admin o'rtasida ma'lumotlarni sinxronlash
  */
 
-import { INITIAL_PRODUCTS } from './data.js';
+import { INITIAL_PRODUCTS, INITIAL_ORDERS } from './data.js';
 
 const STORAGE_KEYS = {
-  PRODUCTS: 'nextgen_products_v1',
-  CART: 'nextgen_cart_v1',
-  WISHLIST: 'nextgen_wishlist_v1',
-  ORDERS: 'nextgen_orders_v1',
-  TELEGRAM: 'nextgen_telegram_config_v1'
+  PRODUCTS: 'infineshop_products_v1',
+  CART: 'infineshop_cart_v1',
+  WISHLIST: 'infineshop_wishlist_v1',
+  ORDERS: 'infineshop_orders_v1'
 };
 
 /* ==========================================================================
@@ -22,26 +21,13 @@ const STORAGE_KEYS = {
  */
 export function getProducts() {
   try {
-    const raw = localStorage.getItem(STORAGE_KEYS.PRODUCTS);
+    const raw = localStorage.getItem(STORAGE_KEYS.PRODUCTS) || localStorage.getItem('nextgen_products_v1');
     if (!raw) {
       localStorage.setItem(STORAGE_KEYS.PRODUCTS, JSON.stringify(INITIAL_PRODUCTS));
       return INITIAL_PRODUCTS;
     }
     const parsed = JSON.parse(raw);
-    if (Array.isArray(parsed) && parsed.length > 0) {
-      let changed = false;
-      parsed.forEach(p => {
-        if (p.brand && p.brand.includes('Nextgen')) {
-          p.brand = p.brand.replace('Nextgen', 'InfineShop');
-          changed = true;
-        }
-      });
-      if (changed) {
-        localStorage.setItem(STORAGE_KEYS.PRODUCTS, JSON.stringify(parsed));
-      }
-      return parsed;
-    }
-    return INITIAL_PRODUCTS;
+    return Array.isArray(parsed) && parsed.length > 0 ? parsed : INITIAL_PRODUCTS;
   } catch (e) {
     console.error('getProducts xatosi:', e);
     return INITIAL_PRODUCTS;
@@ -109,7 +95,7 @@ export function deleteProduct(id) {
 
 export function getCart() {
   try {
-    const raw = localStorage.getItem(STORAGE_KEYS.CART);
+    const raw = localStorage.getItem(STORAGE_KEYS.CART) || localStorage.getItem('nextgen_cart_v1');
     return raw ? JSON.parse(raw) : [];
   } catch (e) {
     return [];
@@ -185,7 +171,7 @@ export function getCartSummary() {
 
 export function getWishlist() {
   try {
-    const raw = localStorage.getItem(STORAGE_KEYS.WISHLIST);
+    const raw = localStorage.getItem(STORAGE_KEYS.WISHLIST) || localStorage.getItem('nextgen_wishlist_v1');
     return raw ? JSON.parse(raw) : [];
   } catch (e) {
     return [];
@@ -221,11 +207,21 @@ export function toggleWishlist(productId) {
 
 export function getOrders() {
   try {
-    const raw = localStorage.getItem(STORAGE_KEYS.ORDERS);
-    return raw ? JSON.parse(raw) : [];
+    const raw = localStorage.getItem(STORAGE_KEYS.ORDERS) || localStorage.getItem('nextgen_orders_v1');
+    if (!raw) {
+      localStorage.setItem(STORAGE_KEYS.ORDERS, JSON.stringify(INITIAL_ORDERS));
+      return INITIAL_ORDERS;
+    }
+    const parsed = JSON.parse(raw);
+    return Array.isArray(parsed) ? parsed : INITIAL_ORDERS;
   } catch (e) {
-    return [];
+    return INITIAL_ORDERS;
   }
+}
+
+export function saveOrders(orders) {
+  localStorage.setItem(STORAGE_KEYS.ORDERS, JSON.stringify(orders));
+  window.dispatchEvent(new CustomEvent('orders:updated', { detail: { orders } }));
 }
 
 export function createOrder(customerInfo) {
@@ -241,6 +237,7 @@ export function createOrder(customerInfo) {
     phone: customerInfo.phone,
     address: customerInfo.address,
     note: customerInfo.note || '',
+    paymentMethod: customerInfo.paymentMethod || 'COD',
     items: [...cart],
     totalAmount: totalPrice,
     status: 'Yangi', // 'Yangi', 'Tasdiqlangan', 'Yetkazildi'
@@ -248,15 +245,8 @@ export function createOrder(customerInfo) {
   };
 
   orders.unshift(newOrder);
-  localStorage.setItem(STORAGE_KEYS.ORDERS, JSON.stringify(orders));
+  saveOrders(orders);
   clearCart();
-  window.dispatchEvent(new CustomEvent('orders:updated', { detail: { newOrder } }));
-
-  // Telegram Botga avtomatik xabar yuborish (agar sozlangan bo'lsa)
-  sendOrderToTelegram(newOrder).catch(err => {
-    console.warn('Telegram bildirishnoma yuborilmadi:', err);
-  });
-
   return newOrder;
 }
 
@@ -265,91 +255,20 @@ export function updateOrderStatus(orderId, newStatus) {
   const index = orders.findIndex(o => o.orderId === orderId);
   if (index !== -1) {
     orders[index].status = newStatus;
-    localStorage.setItem(STORAGE_KEYS.ORDERS, JSON.stringify(orders));
-    window.dispatchEvent(new CustomEvent('orders:updated'));
+    saveOrders(orders);
     return orders[index];
   }
   return null;
 }
 
-/* ==========================================================================
-   5. Telegram Bot Integratsiyasi API (V2 Plan)
-   ========================================================================== */
-
-export const DEFAULT_TELEGRAM_CONFIG = {
-  botToken: '9210638752:AAFJLiWfSrKKmG_L7RlJpjmoNjck_GTiU1M',
-  chatId: '7579857040',
-  botUsername: '@InfineShop_bot',
-  isEnabled: true
-};
-
-export function getTelegramConfig() {
-  try {
-    const raw = localStorage.getItem(STORAGE_KEYS.TELEGRAM);
-    if (!raw) {
-      localStorage.setItem(STORAGE_KEYS.TELEGRAM, JSON.stringify(DEFAULT_TELEGRAM_CONFIG));
-      return DEFAULT_TELEGRAM_CONFIG;
-    }
-    const parsed = JSON.parse(raw);
-    if (!parsed.botToken || !parsed.chatId) {
-      const merged = { ...DEFAULT_TELEGRAM_CONFIG, ...parsed, botToken: DEFAULT_TELEGRAM_CONFIG.botToken, chatId: DEFAULT_TELEGRAM_CONFIG.chatId, isEnabled: true };
-      localStorage.setItem(STORAGE_KEYS.TELEGRAM, JSON.stringify(merged));
-      return merged;
-    }
-    return parsed;
-  } catch (e) {
-    return DEFAULT_TELEGRAM_CONFIG;
-  }
-}
-
-export function saveTelegramConfig(config) {
-  localStorage.setItem(STORAGE_KEYS.TELEGRAM, JSON.stringify(config));
-  window.dispatchEvent(new CustomEvent('telegram:updated', { detail: { config } }));
-}
-
-export async function sendTelegramMessage(text) {
-  const config = getTelegramConfig();
-  if (!config.isEnabled || !config.botToken || !config.chatId) {
-    return { success: false, reason: 'not_configured' };
-  }
-
-  try {
-    const url = `https://api.telegram.org/bot${config.botToken.trim()}/sendMessage`;
-    const response = await fetch(url, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        chat_id: config.chatId.trim(),
-        text: text,
-        parse_mode: 'HTML'
-      })
-    });
-    const result = await response.json();
-    return { success: result.ok, result };
-  } catch (error) {
-    console.warn('Telegram xabarnoma yuborishda xatolik:', error);
-    return { success: false, error: error.message };
-  }
-}
-
-export async function sendOrderToTelegram(order) {
-  const itemsText = order.items.map(i => `  ▫️ <b>${i.title}</b> (${i.selectedSize || 'Standart'}, ${i.quantity}x) — $${(i.price * i.quantity).toFixed(2)}`).join('\n');
-  const message = `🛍 <b>YANGI BUYURTMA #${order.orderId}</b>\n\n` +
-    `👤 <b>Mijoz:</b> ${order.customerName}\n` +
-    `📞 <b>Telefon:</b> ${order.phone}\n` +
-    `📍 <b>Yetkazish manzili:</b> ${order.address}\n` +
-    (order.note ? `📝 <b>Mijoz izohi:</b> ${order.note}\n` : '') +
-    `\n📦 <b>Buyurtma tarkibi:</b>\n${itemsText}\n\n` +
-    `💰 <b>Jami summa:</b> $${order.totalAmount.toFixed(2)}\n` +
-    `🚚 <b>Yetkazib berish:</b> ${order.totalAmount >= 75 ? 'Bepul kuryer' : 'Standart'}\n` +
-    `🕒 <b>Vaqt:</b> ${new Date(order.createdAt).toLocaleString('uz-UZ')}\n\n` +
-    `🤖 <i>InfineShop Store (@InfineShop_bot)</i>`;
-
-  return await sendTelegramMessage(message);
+export function deleteOrder(orderId) {
+  let orders = getOrders();
+  orders = orders.filter(o => o.orderId !== orderId);
+  saveOrders(orders);
 }
 
 /* ==========================================================================
-   6. Xabarnoma (Toast Notification Helper)
+   5. Xabarnoma (Toast Notification Helper)
    ========================================================================== */
 
 export function showToast(message, type = 'success') {
@@ -364,8 +283,7 @@ export function showToast(message, type = 'success') {
   const toast = document.createElement('div');
   toast.className = `toast toast-${type}`;
   toast.innerHTML = `
-    <span style="display:inline-block; font-size:16px;">${type === 'success' ? '✓' : type === 'warning' ? '⚠' : 'ℹ'}</span>
-    <span>${message}</span>
+    <span class="toast-message">${message}</span>
   `;
 
   container.appendChild(toast);

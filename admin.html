@@ -3,235 +3,122 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Admin Dashboard — InfineShop Store</title>
-  <link rel="icon" type="image/png" href="assets/logo.png?v=2">
-  <link rel="apple-touch-icon" href="assets/logo.png?v=2">
-  <script>
-    (function() {
-      const theme = localStorage.getItem('infineshop_theme') || localStorage.getItem('nextgen_theme') || 'light';
-      document.documentElement.setAttribute('data-theme', theme);
-    })();
-  </script>
+  <title>Admin Panel — InfineShop Store</title>
+  <link rel="icon" type="image/jpeg" href="image for shop/photo_2026-11-25_22-32-41.jpg">
   <link rel="stylesheet" href="css/tokens.css">
   <link rel="stylesheet" href="css/base.css">
   <link rel="stylesheet" href="css/components.css">
-  <style>
-    .admin-header {
-      background-color: var(--bg-page);
-      border-bottom: 1px solid var(--border-default);
-      padding: 18px 0;
-      position: sticky;
-      top: 0;
-      z-index: 100;
-    }
-    .admin-header-inner {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-    }
-    .admin-main {
-      padding: 36px 0 80px;
-    }
-    .order-items-badge {
-      display: inline-block;
-      background-color: var(--bg-surface);
-      padding: 2px 8px;
-      border-radius: var(--radius-xs);
-      font-size: 11.5px;
-      margin: 2px 0;
-    }
-    .action-btn-sm {
-      padding: 6px 12px;
-      font-size: 12px;
-      font-weight: 600;
-      border-radius: var(--radius-pill);
-      border: 1px solid var(--border-default);
-      background-color: #FFFFFF;
-      cursor: pointer;
-      transition: all var(--transition-fast);
-    }
-    .action-btn-sm:hover {
-      background-color: var(--bg-surface);
-      border-color: var(--text-primary);
-    }
-    .action-btn-danger {
-      color: var(--badge-sale-text);
-      border-color: #FECACA;
-    }
-    .action-btn-danger:hover {
-      background-color: #FEE2E2;
-      border-color: var(--badge-sale-text);
-    }
-
-    @media (max-width: 576px) {
-      .admin-header {
-        padding: 12px 0;
-      }
-      .admin-main {
-        padding: 24px 0 60px;
-      }
-      .action-btn-sm {
-        padding: 5px 10px;
-        font-size: 11px;
-      }
-    }
-  </style>
+  <link rel="stylesheet" href="css/pages.css">
 </head>
-<body>
+<body class="admin-body">
 
   <!-- ========================================================================
-       1. Admin Header
+       1. Admin Navbar
        ======================================================================== -->
-  <header class="admin-header">
-    <div class="container">
-      <div class="admin-header-inner">
-        <div style="display: flex; align-items: center; gap: 14px;">
-          <a href="index.html" class="header-brand">
-            <img src="assets/logo.png?v=2" alt="InfineShop" class="brand-logo-img" />
-            <span>INFINESHOP</span>
-          </a>
-          <span style="background-color: var(--text-primary); color: #FFFFFF; font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: var(--radius-pill); text-transform: uppercase;">Admin</span>
-        </div>
+  <nav class="admin-navbar">
+    <div class="container admin-nav-content">
+      <div class="admin-logo-badge">
+        <a href="index.html" class="header-brand" style="text-decoration: none;">
+          <img src="image for shop/photo_2026-11-25_22-32-41.jpg" alt="InfineShop Logo" class="brand-logo-img" />
+          <span>InfineShop</span>
+        </a>
+        <span class="admin-tag">Admin Panel</span>
+      </div>
 
-        <div style="display: flex; align-items: center; gap: 16px;">
-          <!-- Theme Toggle Button -->
-          <button type="button" class="btn-icon" data-action="toggle-theme" title="Mavzuni almashtirish (Kun/Tun)">
-            <span class="theme-toggle-icon"></span>
-          </button>
-          <a href="index.html" class="btn btn-outline" style="padding: 8px 18px; font-size: 13px;">
-            ← Do'konga qaytish
-          </a>
-        </div>
+      <div style="display: flex; align-items: center; gap: 14px;">
+        <div id="auth-header-container"></div>
+        <a href="index.html" class="btn btn-secondary" style="padding: 8px 16px; font-size: 13px;">
+          ← Do'konga qaytish
+        </a>
+        <a href="product.html?id=prod_001" class="btn btn-primary" style="padding: 8px 16px; font-size: 13px;">
+          Mahsulot sahifasi
+        </a>
       </div>
     </div>
-  </header>
+  </nav>
 
   <!-- ========================================================================
-       2. Asosiy Dashboard Kontenti
+       2. Asosiy Admin Konteyneri
        ======================================================================== -->
-  <main class="admin-main">
-    <div class="container">
-      
-      <!-- Sarlavha -->
-      <div style="margin-bottom: 28px;">
-        <h1 style="font-size: 28px; font-weight: 700; letter-spacing: -0.02em; color: var(--text-primary); margin-bottom: 4px;">
-          Boshqaruv Paneli (Dashboard)
-        </h1>
-        <p style="color: var(--text-secondary); font-size: 14px;">
-          Do'kondagi mahsulotlar, mijozlar buyurtmalari va umumiy savdo statistikasi
-        </p>
+  <main class="admin-container">
+    
+    <!-- Title & Greeting -->
+    <div style="margin-bottom: 28px;">
+      <h1 style="font-size: 28px; font-weight: 700; color: var(--text-primary); letter-spacing: -0.02em; margin-bottom: 6px;">
+        InfineShop Boshqaruv Paneli (Dashboard)
+      </h1>
+      <p style="color: var(--text-secondary); font-size: 14px;">
+        Do'kondagi mahsulotlar to'plami va mijozlardan kelib tushgan buyurtmalarni real vaqtda nazorat qilish
+      </p>
+    </div>
+
+    <!-- 2a. KPI Stat Cards -->
+    <section class="admin-stats-grid">
+      <!-- Card 1: Jami Mahsulotlar -->
+      <div class="stat-card">
+        <div class="stat-card-header">
+          <span class="stat-card-title">Jami Mahsulotlar</span>
+          <span class="stat-card-number">01</span>
+        </div>
+        <div class="stat-card-value" id="stat-total-products">0</div>
+        <div class="stat-card-meta">Katalogdagi faol kiyimlar</div>
       </div>
 
-      <!-- KPI Stat Kartochkalari (4 ustun) -->
-      <div class="admin-stats-grid">
-        <div class="admin-stat-card">
-          <div class="admin-stat-icon">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M12 1v22M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>
-            </svg>
-          </div>
-          <div class="admin-stat-info">
-            <span class="admin-stat-val" id="stat-revenue">$0.00</span>
-            <span class="admin-stat-label">Jami savdo summasi</span>
-          </div>
+      <!-- Card 2: Jami Buyurtmalar -->
+      <div class="stat-card">
+        <div class="stat-card-header">
+          <span class="stat-card-title">Jami Buyurtmalar</span>
+          <span class="stat-card-number">02</span>
         </div>
-
-        <div class="admin-stat-card">
-          <div class="admin-stat-icon">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-2zM3 6h18M16 10a4 4 0 0 1-8 0"/>
-            </svg>
-          </div>
-          <div class="admin-stat-info">
-            <span class="admin-stat-val" id="stat-orders-count">0</span>
-            <span class="admin-stat-label">Kelib tushgan buyurtmalar</span>
-          </div>
-        </div>
-
-        <div class="admin-stat-card">
-          <div class="admin-stat-icon">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>
-            </svg>
-          </div>
-          <div class="admin-stat-info">
-            <span class="admin-stat-val" id="stat-pending-orders">0</span>
-            <span class="admin-stat-label">Yangi buyurtmalar</span>
-          </div>
-        </div>
-
-        <div class="admin-stat-card">
-          <div class="admin-stat-icon">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/>
-            </svg>
-          </div>
-          <div class="admin-stat-info">
-            <span class="admin-stat-val" id="stat-products-count">0</span>
-            <span class="admin-stat-label">Faol mahsulotlar</span>
-          </div>
-        </div>
+        <div class="stat-card-value" id="stat-total-orders">0</div>
+        <div class="stat-card-meta">Barcha qabul qilingan</div>
       </div>
 
-      <!-- Tablar (Buyurtmalar vs Mahsulotlar vs Telegram) -->
-      <div class="admin-nav-tabs">
-        <button type="button" class="admin-tab-btn active" id="tab-orders-btn">
-          Buyurtmalar ro'yxati (<span id="tab-orders-counter">0</span>)
-        </button>
-        <button type="button" class="admin-tab-btn" id="tab-products-btn">
-          Mahsulotlar boshqaruvi (<span id="tab-products-counter">0</span>)
-        </button>
-        <button type="button" class="admin-tab-btn" id="tab-telegram-btn">
-          Telegram Bot
-        </button>
+      <!-- Card 3: Yangi Buyurtmalar -->
+      <div class="stat-card">
+        <div class="stat-card-header">
+          <span class="stat-card-title">Yangi Buyurtmalar</span>
+          <span class="stat-card-number">03</span>
+        </div>
+        <div class="stat-card-value" id="stat-new-orders" style="color: #B45309;">0</div>
+        <div class="stat-card-meta">Tasdiqlash kutilmoqda</div>
       </div>
 
-      <!-- ====================================================================
-           TAB 1: Buyurtmalar Boshqaruvi
-           ==================================================================== -->
-      <div id="view-orders">
-        <!-- Order Filters Toolbar -->
-        <div style="display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 16px; flex-wrap: wrap;">
-          <div style="display: flex; gap: 8px;" id="order-status-chips">
-            <button type="button" class="chip active order-filter-chip" data-status="All">Barchasi</button>
-            <button type="button" class="chip order-filter-chip" data-status="Yangi">Yangi</button>
-            <button type="button" class="chip order-filter-chip" data-status="Tasdiqlangan">Tasdiqlangan</button>
-            <button type="button" class="chip order-filter-chip" data-status="Yetkazildi">Yetkazildi</button>
-          </div>
-          <div style="max-width: 280px; width: 100%;">
-            <input type="text" id="order-search-input" class="search-input" placeholder="Buyurtma ID yoki ism bo'yicha..." style="padding: 8px 16px;" />
-          </div>
+      <!-- Card 4: Jami Tushum -->
+      <div class="stat-card">
+        <div class="stat-card-header">
+          <span class="stat-card-title">Jami Savdo (Tushum)</span>
+          <span class="stat-card-number">04</span>
         </div>
-
-        <div class="admin-table-wrapper">
-          <table class="admin-table">
-            <thead>
-              <tr>
-                <th>Buyurtma ID</th>
-                <th>Sana</th>
-                <th>Xaridor & Telefon</th>
-                <th>Yetkazish manzili</th>
-                <th>Tovar(lar)</th>
-                <th>Jami summa</th>
-                <th>Holat</th>
-              </tr>
-            </thead>
-            <tbody id="orders-table-body">
-              <!-- Dynamically populated by admin.js -->
-            </tbody>
-          </table>
-        </div>
+        <div class="stat-card-value" id="stat-total-revenue" style="color: var(--status-success);">$0.00</div>
+        <div class="stat-card-meta">Umumiy buyurtmalar summasi</div>
       </div>
+    </section>
 
-      <!-- ====================================================================
-           TAB 2: Mahsulotlar Boshqaruvi (CRUD)
-           ==================================================================== -->
-      <div id="view-products" style="display: none;">
-        <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 20px;">
-          <h3 style="font-size: 18px; font-weight: 700;">Do'kondagi kiyimlar</h3>
-          <button type="button" class="btn btn-primary" id="open-add-product-modal" style="padding: 10px 20px; font-size: 14px;">
-            + Yangi mahsulot qo'shish
-          </button>
+    <!-- 2b. Admin Tab Navigation -->
+    <div class="admin-tabs-nav">
+      <button type="button" class="admin-tab-btn active" data-tab="products">
+        Mahsulotlar Katalogi
+      </button>
+      <button type="button" class="admin-tab-btn" data-tab="orders">
+        Buyurtmalar Ro'yxati
+      </button>
+    </div>
+
+    <!-- 2c. Tab 1: Mahsulotlar Ro'yxati & Boshqaruvi -->
+    <section id="tab-products" class="admin-tab-content">
+      <div class="admin-card">
+        <div class="admin-card-header">
+          <div style="display: flex; align-items: center; gap: 10px;">
+            <h2 class="admin-card-title">Kiyimlar Ombori</h2>
+            <span id="admin-products-count" class="badge-pill" style="font-size: 11px;">0 ta kiyim</span>
+          </div>
+          <div class="admin-toolbar-actions">
+            <input type="text" id="admin-product-search" class="admin-search-input" placeholder="Nomi, toifasi yoki brend..." />
+            <button type="button" class="btn btn-primary" id="admin-add-product-btn" style="padding: 9px 18px; font-size: 13px;">
+              + Yangi kiyim qo'shish
+            </button>
+          </div>
         </div>
 
         <div class="admin-table-wrapper">
@@ -239,187 +126,161 @@
             <thead>
               <tr>
                 <th>Rasm</th>
-                <th>Nomi & Brend</th>
+                <th>Mahsulot Nomi</th>
                 <th>Kategoriya</th>
                 <th>Narx</th>
                 <th>O'lchamlar</th>
-                <th>Baho</th>
-                <th>Harakatlar</th>
+                <th>Reyting</th>
+                <th>Amallar</th>
               </tr>
             </thead>
-            <tbody id="products-table-body">
-              <!-- Dynamically populated by admin.js -->
+            <tbody id="admin-products-tbody">
+              <!-- js/admin.js tomonidan chiziladi -->
             </tbody>
           </table>
         </div>
       </div>
+    </section>
 
-      <!-- ====================================================================
-           TAB 3: Telegram Bot Sozlamalari (V2 Plan)
-           ==================================================================== -->
-      <div id="view-telegram" style="display: none;">
-        <div style="max-width: 680px; margin: 0 auto; background-color: var(--bg-page); border: 1px solid var(--border-default); border-radius: var(--radius-xl); padding: 32px; box-shadow: var(--shadow-sm);">
-          
-          <div style="display: flex; align-items: center; gap: 14px; margin-bottom: 20px;">
-            <div style="width: 48px; height: 48px; border-radius: var(--radius-md); background-color: var(--bg-surface); border: 1px solid var(--border-default); display: flex; align-items: center; justify-content: center; padding: 4px;">
-              <img src="assets/logo.png?v=2" alt="InfineShop" style="width: 100%; height: 100%; object-fit: contain;" />
-            </div>
-            <div>
-              <h3 style="font-size: 20px; font-weight: 700; color: var(--text-primary); margin-bottom: 2px;">
-                Telegram Bot Bildirishnomalari
-              </h3>
-              <p style="font-size: 13.5px; color: var(--text-secondary);">
-                Yangi buyurtmalar kelib tushganda avtomatik <a href="https://t.me/InfineShop_bot" target="_blank" style="color: #0088cc; font-weight: 600;">@InfineShop_bot</a> orqali xabar yuborish
-              </p>
-            </div>
+    <!-- 2d. Tab 2: Buyurtmalar Ro'yxati -->
+    <section id="tab-orders" class="admin-tab-content" style="display: none;">
+      <div class="admin-card">
+        <div class="admin-card-header">
+          <div style="display: flex; align-items: center; gap: 10px;">
+            <h2 class="admin-card-title">Kelib Tushgan Buyurtmalar</h2>
+            <span id="admin-orders-count" class="badge-pill" style="font-size: 11px;">0 ta buyurtma</span>
           </div>
-
-          <form id="telegram-settings-form">
-            <!-- Toggle Checkbox -->
-            <div style="background-color: var(--bg-surface); padding: 16px; border-radius: var(--radius-md); margin-bottom: 24px; display: flex; align-items: center; justify-content: space-between;">
-              <div>
-                <strong style="font-size: 14.5px; color: var(--text-primary); display: block;">Xabarnomalarni faollashtirish</strong>
-                <span style="font-size: 12.5px; color: var(--text-secondary);">Har bir yangi buyurtma real vaqtda Telegramga jo'natiladi</span>
-              </div>
-              <label style="position: relative; display: inline-block; width: 44px; height: 24px; cursor: pointer;">
-                <input type="checkbox" id="telegram-enabled" style="opacity: 0; width: 0; height: 0;">
-                <span id="telegram-toggle-slider" style="position: absolute; inset: 0; background-color: #D1D5DB; border-radius: 24px; transition: 0.25s;"></span>
-              </label>
-            </div>
-
-            <!-- Bot Token -->
-            <div class="form-group" style="margin-bottom: 18px;">
-              <label class="form-label" for="telegram-token">
-                Bot Token *
-                <span style="font-weight: 400; color: var(--text-muted); font-size: 11px;">(@BotFather bergan API token)</span>
-              </label>
-              <input type="text" id="telegram-token" class="form-input" placeholder="Masalan: 1234567890:ABCdefGhIJKlmNoPQRstUVwxyZ" autocomplete="off" />
-            </div>
-
-            <!-- Chat ID -->
-            <div class="form-group" style="margin-bottom: 28px;">
-              <label class="form-label" for="telegram-chat-id">
-                Chat ID / Guruh ID *
-                <span style="font-weight: 400; color: var(--text-muted); font-size: 11px;">(Sizning ID yoki guruh ID raqamingiz)</span>
-              </label>
-              <input type="text" id="telegram-chat-id" class="form-input" placeholder="Masalan: 987654321 yoki -100123456789" autocomplete="off" />
-            </div>
-
-            <!-- Actions -->
-            <div style="display: flex; gap: 12px; align-items: center; flex-wrap: wrap;">
-              <button type="submit" class="btn btn-primary" style="padding: 12px 24px; font-size: 14px;">
-                Sozlamalarni saqlash
-              </button>
-              <button type="button" class="btn btn-secondary" id="telegram-test-btn" style="padding: 12px 20px; font-size: 14px;">
-                Test xabar yuborish
-              </button>
-            </div>
-          </form>
-
-          <!-- Step by Step Setup Guide -->
-          <div style="margin-top: 32px; padding-top: 24px; border-top: 1px solid var(--border-light);">
-            <h4 style="font-size: 14px; font-weight: 700; color: var(--text-primary); margin-bottom: 12px;">
-              Botni ulash bo'yicha qisqa yo'riqnoma:
-            </h4>
-            <ol style="padding-left: 20px; font-size: 13px; color: var(--text-secondary); line-height: 1.6;">
-              <li style="margin-bottom: 6px;">Telegramda <strong>@BotFather</strong> ga kiring va <code>/newbot</code> buyrug'i orqali yangi bot yarating.</li>
-              <li style="margin-bottom: 6px;">BotFather taqdim etgan <strong>HTTP API Token</strong>ni yuqoridagi maydonga kiriting.</li>
-              <li style="margin-bottom: 6px;">O'zingiz yaratgan botingizga kiring va <strong>/start</strong> tugmasini bosing.</li>
-              <li style="margin-bottom: 6px;">O'z Chat ID raqamingizni bilish uchun <strong>@userinfobot</strong> ga <code>/start</code> yuboring va ID raqamingizni nusxalang.</li>
-              <li>"Test xabar yuborish" tugmasini bosib tekshirib ko'ring!</li>
-            </ol>
+          <div class="admin-toolbar-actions">
+            <select id="admin-order-status-filter" class="catalog-sort-select">
+              <option value="All">Barcha holatlar</option>
+              <option value="Yangi">Faqat Yangi</option>
+              <option value="Tasdiqlangan">Tasdiqlangan</option>
+              <option value="Yetkazildi">Yetkazilgan</option>
+            </select>
+            <input type="text" id="admin-order-search" class="admin-search-input" placeholder="ID, xaridor yoki telefon..." />
           </div>
+        </div>
 
+        <div class="admin-table-wrapper">
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>Buyurtma ID & Sana</th>
+                <th>Xaridor</th>
+                <th>Manzil & To'lov</th>
+                <th>Mahsulotlar</th>
+                <th>Summa</th>
+                <th>Holati</th>
+                <th>Amallar</th>
+              </tr>
+            </thead>
+            <tbody id="admin-orders-tbody">
+              <!-- js/admin.js tomonidan chiziladi -->
+            </tbody>
+          </table>
         </div>
       </div>
+    </section>
 
-    </div>
   </main>
 
   <!-- ========================================================================
-       3. Modal: Mahsulot qo'shish / tahrirlash (CRUD Modal)
+       3. Modal: Yangi Kiyim Qo'shish / Tahrirlash
        ======================================================================== -->
-  <div class="modal-overlay" id="product-modal">
-    <div class="modal-card" style="max-width: 580px;">
+  <div class="modal-overlay" id="admin-product-modal">
+    <div class="modal-card" style="max-width: 640px;">
       <div class="modal-header">
-        <h3 class="modal-title" id="product-modal-title">Yangi mahsulot qo'shish</h3>
-        <button type="button" class="btn-icon" id="close-product-modal">✕</button>
+        <h3 class="modal-title" id="admin-modal-title">Yangi kiyim qo'shish</h3>
+        <button type="button" class="btn-icon" data-action="close-product-modal" title="Yopish">✕</button>
       </div>
-      <div class="modal-body">
-        <form id="product-form">
-          <input type="hidden" id="form-product-id" />
 
+      <div class="modal-body" style="padding: 24px;">
+        <form id="admin-product-form">
           <div class="form-group">
-            <label class="form-label" for="form-title">Kiyim nomi *</label>
-            <input type="text" id="form-title" class="form-input" placeholder="Masalan: Oversized Fleece Hoodie" required />
+            <label class="form-label" for="form-product-title">Kiyim nomi *</label>
+            <input type="text" id="form-product-title" class="form-input" placeholder="Masalan: Oversized Fleece Hoodie" required />
           </div>
 
-          <div class="form-row">
+          <div class="form-grid-2">
             <div class="form-group">
-              <label class="form-label" for="form-category">Kategoriya *</label>
-              <select id="form-category" class="form-select" required>
+              <label class="form-label" for="form-product-category">Asosiy Kategoriya *</label>
+              <select id="form-product-category" class="form-input" required>
                 <option value="Men">Erkaklar (Men)</option>
                 <option value="Women">Ayollar (Women)</option>
                 <option value="Children">Bolalar (Children)</option>
-                <option value="Brands">Brendlar (Brands)</option>
               </select>
             </div>
+
             <div class="form-group">
-              <label class="form-label" for="form-subcategory">Subkategoriya</label>
-              <input type="text" id="form-subcategory" class="form-input" placeholder="Masalan: Streetwear" />
+              <label class="form-label" for="form-product-subcategory">Kichik toifa</label>
+              <input type="text" id="form-product-subcategory" class="form-input" placeholder="Masalan: Man Fashion" />
             </div>
           </div>
 
-          <div class="form-row">
+          <div class="form-grid-2">
             <div class="form-group">
-              <label class="form-label" for="form-price">Joriy narx ($) *</label>
-              <input type="number" step="0.01" id="form-price" class="form-input" placeholder="29.99" required />
+              <label class="form-label" for="form-product-brand">Brend / Kolleksiya</label>
+              <input type="text" id="form-product-brand" class="form-input" placeholder="InfineShop Studio" />
             </div>
+
             <div class="form-group">
-              <label class="form-label" for="form-old-price">Eski narx ($)</label>
-              <input type="number" step="0.01" id="form-old-price" class="form-input" placeholder="45.00" />
+              <label class="form-label" for="form-product-price">Joriy narx ($) *</label>
+              <input type="number" step="0.01" id="form-product-price" class="form-input" placeholder="29.99" required />
             </div>
           </div>
 
-          <div class="form-group">
-            <label class="form-label" for="form-image">Rasm URL manzili *</label>
-            <input type="url" id="form-image" class="form-input" placeholder="https://images.unsplash.com/..." required />
+          <div class="form-grid-2">
+            <div class="form-group">
+              <label class="form-label" for="form-product-oldprice">Eski narx ($) (Ixtiyoriy)</label>
+              <input type="number" step="0.01" id="form-product-oldprice" class="form-input" placeholder="49.99" />
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="form-product-image">Asosiy rasm havolasi (URL)</label>
+              <input type="url" id="form-product-image" class="form-input" placeholder="https://images.unsplash.com/..." />
+            </div>
           </div>
 
           <div class="form-group">
             <label class="form-label">Mavjud o'lchamlar</label>
-            <div style="display: flex; gap: 16px; margin-top: 4px;">
-              <label style="display: flex; align-items: center; gap: 6px; font-size: 14px; cursor: pointer;">
-                <input type="checkbox" name="form-sizes" value="S" checked /> S
+            <div style="display: flex; gap: 16px; flex-wrap: wrap; padding-top: 4px;">
+              <label style="display: flex; align-items: center; gap: 6px; cursor: pointer; font-size: 13.5px;">
+                <input type="checkbox" id="size-cb-S" checked /> S
               </label>
-              <label style="display: flex; align-items: center; gap: 6px; font-size: 14px; cursor: pointer;">
-                <input type="checkbox" name="form-sizes" value="M" checked /> M
+              <label style="display: flex; align-items: center; gap: 6px; cursor: pointer; font-size: 13.5px;">
+                <input type="checkbox" id="size-cb-M" checked /> M
               </label>
-              <label style="display: flex; align-items: center; gap: 6px; font-size: 14px; cursor: pointer;">
-                <input type="checkbox" name="form-sizes" value="L" checked /> L
+              <label style="display: flex; align-items: center; gap: 6px; cursor: pointer; font-size: 13.5px;">
+                <input type="checkbox" id="size-cb-L" checked /> L
               </label>
-              <label style="display: flex; align-items: center; gap: 6px; font-size: 14px; cursor: pointer;">
-                <input type="checkbox" name="form-sizes" value="XL" checked /> XL
+              <label style="display: flex; align-items: center; gap: 6px; cursor: pointer; font-size: 13.5px;">
+                <input type="checkbox" id="size-cb-XL" checked /> XL
               </label>
-              <label style="display: flex; align-items: center; gap: 6px; font-size: 14px; cursor: pointer;">
-                <input type="checkbox" name="form-sizes" value="XXL" checked /> XXL
+              <label style="display: flex; align-items: center; gap: 6px; cursor: pointer; font-size: 13.5px;">
+                <input type="checkbox" id="size-cb-XXL" checked /> XXL
               </label>
             </div>
           </div>
 
           <div class="form-group">
-            <label class="form-label" for="form-desc">Mahsulot tavsifi</label>
-            <textarea id="form-desc" class="form-textarea" rows="3" placeholder="Kiyim matosi, bichimi va xususiyatlari haqida..."></textarea>
+            <label class="form-label" for="form-product-desc">Tavsif (Description)</label>
+            <textarea id="form-product-desc" class="form-textarea" rows="3" placeholder="Kiyimning matosi, bichimi va qulayliklari haqida qisqacha ma'lumot..."></textarea>
           </div>
 
-          <button type="submit" class="btn btn-primary" style="width: 100%; height: 48px; margin-top: 10px;">
-            Saqlash
-          </button>
+          <div style="margin-top: 24px; display: flex; gap: 12px; justify-content: flex-end;">
+            <button type="button" class="btn btn-secondary" data-action="close-product-modal">
+              Bekor qilish
+            </button>
+            <button type="submit" class="btn btn-primary" style="padding: 12px 24px;">
+              Saqlash
+            </button>
+          </div>
         </form>
       </div>
     </div>
   </div>
 
+  <!-- Scripts -->
   <script type="module" src="js/admin.js"></script>
 </body>
 </html>

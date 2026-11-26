@@ -1,11 +1,11 @@
-# Project Context — Nextgen Onlayn Kiyim Do'koni
+# Project Context — InfineShop Onlayn Kiyim Do'koni
 
 Ushbu hujjat loyihaning biznes maqsadi, foydalanuvchi rollari, sahifalar arxitekturasi, texnik tanlovlar va ma'lumotlar bazasi (JSON) strukturasini tavsiflaydi.
 
 ---
 
 ## 1. Loyiha Haqida Umumiy Ma'lumot
-* **Loyiha nomi:** Nextgen (shartli nom, keyinchalik o'zgartirilishi mumkin).
+* **Loyiha nomi:** InfineShop (rasmiy brend).
 * **Loyiha turi:** Zamonaviy e-commerce (onlayn kiyim do'koni) veb-ilovasi.
 * **Asosiy yo'nalish:** Kundalik zamonaviy kiyimlar (Minimalist Streetwear & Casual Classics) — erkaklar va ayollar uchun xudilar, futbolkalar, pololar, kurtkalar.
 * **Loyiha maqsadi:**

@@ -353,3 +353,82 @@ export const INITIAL_REVIEWS = [
     verified: true
   }
 ];
+
+export const INITIAL_ORDERS = [
+  {
+    orderId: "ORD-1024",
+    customerName: "Ali Valiyev",
+    phone: "+998 90 123 45 67",
+    address: "Toshkent sh., Chilonzor tumani, 9-mavze, 12-uy",
+    note: "Eshik kodi: 45K. Iltimos, yetib kelgach qo'ng'iroq qiling.",
+    paymentMethod: "COD (Yetkazilganda naqd/karta)",
+    items: [
+      {
+        productId: "prod_001",
+        title: "Loose Fit Hoodie",
+        size: "M",
+        color: "Jet Black",
+        qty: 1,
+        price: 24.99,
+        image: "https://images.unsplash.com/photo-1556905055-8f358a7a47b2?auto=format&fit=crop&w=200&q=80"
+      }
+    ],
+    totalAmount: 24.99,
+    status: "Yangi",
+    createdAt: "2026-11-24T10:15:00.000Z"
+  },
+  {
+    orderId: "ORD-1023",
+    customerName: "Madina Karimova",
+    phone: "+998 97 765 43 21",
+    address: "Toshkent sh., Mirobod tumani, Nukus ko'chasi 42",
+    note: "Tushdan keyin yetkazilsa ma'qul.",
+    paymentMethod: "Click",
+    items: [
+      {
+        productId: "prod_003",
+        title: "Minimalist Oversized Trench",
+        size: "S",
+        color: "Classic Camel",
+        qty: 1,
+        price: 89.00,
+        image: "https://images.unsplash.com/photo-1544441893-675973e31985?auto=format&fit=crop&w=200&q=80"
+      },
+      {
+        productId: "prod_005",
+        title: "Ribbed Mockneck Sweater",
+        size: "M",
+        color: "Ecru White",
+        qty: 1,
+        price: 36.00,
+        image: "https://images.unsplash.com/photo-1576566588028-4147f3842f27?auto=format&fit=crop&w=200&q=80"
+      }
+    ],
+    totalAmount: 125.00,
+    status: "Tasdiqlangan",
+    createdAt: "2026-11-23T15:40:00.000Z"
+  },
+  {
+    orderId: "ORD-1022",
+    customerName: "Jasur Rahimov",
+    phone: "+998 93 500 11 22",
+    address: "Samarqand sh., Registon ko'chasi 15-uy",
+    note: "Pochta orqali jo'natilsin.",
+    paymentMethod: "Payme",
+    items: [
+      {
+        productId: "prod_002",
+        title: "Heavyweight Boxy Tee",
+        size: "L",
+        color: "Vintage White",
+        qty: 2,
+        price: 18.50,
+        image: "https://images.unsplash.com/photo-1521572267360-ee0c2909d518?auto=format&fit=crop&w=200&q=80"
+      }
+    ],
+    totalAmount: 37.00,
+    status: "Yetkazildi",
+    createdAt: "2026-11-22T09:20:00.000Z"
+  }
+];
+

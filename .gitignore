@@ -13,3 +13,6 @@ desktop.ini
 
 # Local cache / agent session files
 .gemini/
+
+# OAuth client secret files
+client_secret_*.json
